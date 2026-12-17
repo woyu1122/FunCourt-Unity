@@ -29,6 +29,9 @@ namespace FunCourt.Editor
                 Require(roots.Any(g=>g.GetComponentInChildren<Camera>(true)!=null),"主場景相機遺失");
                 foreach (var g in roots.SelectMany(g=>g.GetComponentsInChildren<Transform>(true)))
                     Require(GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(g.gameObject)==0,"場景有遺失程式");
+                var app=roots.SelectMany(g=>g.GetComponentsInChildren<FunCourtApp>(true)).Single();
+                Require(app.mainCanvas && app.home && app.exploreList && app.cardPrefab && app.navigation && app.discoveryBar && app.topBar && app.searchBox,"首頁引用不完整");
+                Require(app.navigation.Find("裁決")!=null && app.exploreList.Find("Map Banner")!=null,"首頁 Prefab 遺失");
                 var list = JsonUtility.FromJson<PlaceList>(Resources.Load<TextAsset>("places").text).places;
                 Require(list.Length==67 && list.Select(p=>p.id).Distinct().Count()==67,"67 筆地點或 ID 不完整");
                 foreach(var p in list)

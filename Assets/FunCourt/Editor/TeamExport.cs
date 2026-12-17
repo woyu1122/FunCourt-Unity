@@ -14,7 +14,7 @@ namespace FunCourt.Editor
         static readonly string[] Titles = { "Core", "BrandUI", "MapPlaces", "Media", "ARVisit", "Main" };
         static readonly string[][] Groups = {
             new[]{ "Scripts/Core.cs", "Resources/places.json" },
-            new[]{ "Scripts/UiKit.cs", "Scripts/AppBrand.cs", "Resources/BrandLogo.png", "Resources/AppIcon.png",
+            new[]{ "Scripts/UiKit.cs", "Scripts/LineIcon.cs", "Scripts/RoundedPanel.cs", "Scripts/HorizontalFade.cs", "Scripts/CityGrid.cs", "Scripts/AppBrand.cs", "Resources/BrandLogo.png", "Resources/AppIcon.png",
                 "Resources/CityHero.png", "Resources/NotoSansTC.ttf", "Resources/NotoSansTCBold.ttf",
                 "Resources/FONT-LICENSE.txt", "Editor/BrandSetup.cs" },
             new[]{ "Scripts/LocationController.cs", "Scripts/RoadMap.cs", "Scripts/PlacePhoto.cs", "Resources/PlacePhotos/" },
@@ -22,12 +22,13 @@ namespace FunCourt.Editor
                 "Resources/CloudConfig.json", "Assets/Plugins/Android/funcourt-media.aar", "Editor/AndroidManifestPostprocessor.cs" },
             new[]{ "Scripts/ArVisitController.cs", "Resources/BadgeMaterial.mat", "Resources/VisitLibrary.asset",
                 "Resources/VisitTarget.png", "Settings/XR.asset", "Assets/XR/" },
-            new[]{ "Scenes/Main.unity", "Scripts/FunCourtApp.cs", "Scripts/FunCourtSocial.cs", "Editor/BuildTools.cs",
+            new[]{ "Scenes/Main.unity", "Prefabs/", "Scripts/ExploreView.cs", "Editor/SceneLayout.cs", "Editor/PreviewRun.cs", "Scripts/FunCourtApp.cs", "Scripts/FunCourtSocial.cs", "Editor/BuildTools.cs",
                 "Editor/TeamExport.cs", "Editor/TeamCheck.cs", "Editor/PreviewTools.cs", "Editor/LaunchPreviewCapture.cs",
                 "Assets/Settings/", "Assets/InputSystem_Actions.inputactions" }
         };
 
-        static string Stem(int i) => $"{i + 1:00}_FunCourt_{Titles[i]}";
+        static readonly string[] Labels = { "地點篩選與抽選", "品牌美術與介面", "GPS地圖與照片", "拍攝與地點動態", "AR圖卡與徽章", "主場景整合" };
+        static string Stem(int i) => $"{i + 1:00}_樂子裁決所_{Labels[i]}";
         static string[] Paths(int i)
         {
             var paths = new SortedSet<string>(StringComparer.Ordinal);

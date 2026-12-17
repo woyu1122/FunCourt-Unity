@@ -36,6 +36,7 @@ namespace FunCourt
     {
         public static List<Place> Filter(IEnumerable<Place> places, Filters filters, ISet<string> banned)
         {
+            var distance=new Dictionary<string,double>(StringComparer.Ordinal);
             var result=new List<Place>(); var seen=new HashSet<string>(StringComparer.Ordinal);
             if(places==null||filters==null||!Geo.Valid(filters.latitude,filters.longitude)) return result;
             foreach(var p in places)
@@ -45,12 +46,16 @@ namespace FunCourt
                 if(!String.IsNullOrEmpty(filters.category)&&filters.category!="全部"&&p.category!=filters.category)continue;
                 if(p.price<0&&!filters.includeUnknownPrice)continue;
                 if(p.price>=0&&filters.maxBudget>=0&&p.price>filters.maxBudget)continue;
-                if(Geo.DistanceKm(filters.latitude,filters.longitude,p.latitude,p.longitude)>filters.radiusKm)continue;
-                string haystack=(p.name??"")+" "+(p.category??"")+" "+String.Join(" ",p.tags??new string[0]);
-                if(!String.IsNullOrWhiteSpace(filters.search)&&haystack.IndexOf(filters.search.Trim(),StringComparison.OrdinalIgnoreCase)<0)continue;
+                double km=Geo.DistanceKm(filters.latitude,filters.longitude,p.latitude,p.longitude);
+                if(km>filters.radiusKm)continue;
+                if(!String.IsNullOrWhiteSpace(filters.search)){
+                    string haystack=(p.name??"")+" "+(p.category??"")+" "+String.Join(" ",p.tags??new string[0]);
+                    if(haystack.IndexOf(filters.search.Trim(),StringComparison.OrdinalIgnoreCase)<0)continue;
+                }
+                distance[p.id]=km;
                 result.Add(p);
             }
-            result.Sort((a,b)=>{int compare=Geo.DistanceKm(filters.latitude,filters.longitude,a.latitude,a.longitude).CompareTo(Geo.DistanceKm(filters.latitude,filters.longitude,b.latitude,b.longitude));return compare!=0?compare:StringComparer.Ordinal.Compare(a.id,b.id);});
+            result.Sort((a,b)=>{int compare=distance[a.id].CompareTo(distance[b.id]);return compare!=0?compare:StringComparer.Ordinal.Compare(a.id,b.id);});
             return result;
         }
         public static Place Random(IEnumerable<Place> places, Filters filters, ISet<string> banned, System.Random random)

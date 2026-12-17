@@ -1,50 +1,37 @@
-# 樂子裁決所 Fun Court
+# 樂子裁決所
 
-下課不知道去哪裡？選好出發點、距離、興趣和預算，讓手機從符合條件的臺中地點中隨機抽一個。按「不喜歡這裡」後，這個地點會離開個人清單，直到自己恢復。
+**下課去哪？** 在臺中選一個出發點，篩掉不合預算或不想去的地方，再抽一張地點卡。
 
-<img src="Docs/home.png" alt="嶺東周邊探索" width="235"> <img src="Docs/draw.png" alt="隨機抽一個" width="235"> <img src="Docs/unlike.png" alt="排除前的確認" width="235">
+<img src="Docs/home.png" alt="嶺東周邊探索" width="24%"> <img src="Docs/map.png" alt="道路地圖" width="24%"> <img src="Docs/draw.png" alt="隨機裁決" width="24%"> <img src="Docs/result.png" alt="抽選結果" width="24%">
 
-*Android 0.2.1 原型在 Unity 編輯器中的畫面。*
+[播放 36 秒操作展示](Docs/FunCourt.mp4) · Unity 編輯器實錄 · Android 0.3.0
 
-## 開啟專案
+## 開始體驗
 
-1. 下載或複製本儲存庫。從 Unity Hub 加入含有 `Assets`、`Packages` 與 `ProjectSettings` 的根目錄。
-2. 使用 **Unity 6000.3.18f1**，安裝 Android Build Support、SDK、NDK 與 OpenJDK。第一次開啟需連網解析套件。
-3. 開啟 [Main.unity](Assets/FunCourt/Scenes/Main.unity)。把 Game 視窗設為直向 9:16，按 Play。已整合全部六個模組，不需要再匯入套件。
-4. 從選單選 **Fun Court > Validate assembled project**。在 Console 搜尋 `FUNCOURT_VALIDATE_PASS` 可確認場景元件、照片、圖卡及抽選範例。
-5. 要建置手機版，先切換 Android 平台，再執行 **Fun Court > Build Android APK**。輸出位於 `Builds/FunCourt-0.2.1.apk`。Android 8.0 以上，ARM64。圖卡追蹤需支援 ARCore 的手機。
+1. 用 Unity Hub 開啟專案根目錄，使用 **Unity 6000.3.18f1**。首次開啟需連網下載套件。
+2. 開啟 [Main.unity](Assets/FunCourt/Scenes/Main.unity)，選 **Fun Court → Design → Portrait 1080 x 2160**，再按 Play。
+3. 選「嶺東周邊」，範圍設 3 公里，勾選費用待確認，類別選「文藝」。空白清單下有 4 個地點。排除彩虹村後剩 3 個，按「裁決」抽一個。到「我的」可恢復候選。
 
-## 組長展示流程
+## 專案結構
 
-先用「嶺東科技大學周邊」，清空關鍵字和個人排除，勾選「包含費用待確認的地點」。將範圍調成 3 公里，全部類別可見 7 筆，選「文藝」剩 4 筆。把彩虹村標為「不喜歡」並確認，便從其餘 3 筆等機率抽選。從「我的」開啟「管理不喜歡清單」，按「恢復候選」即可回到 4 筆。取消勾選未知費用後，這個範例會剩 0 筆。
+| 內容 | Unity 資產 |
+| --- | --- |
+| 01　條件篩選與隨機抽選 | [Core.cs](Assets/FunCourt/Scripts/Core.cs) · [67 筆地點](Assets/FunCourt/Resources/places.json) |
+| 02　品牌與介面 | [官方 Logo](Assets/FunCourt/Resources/BrandLogo.png) · [介面元件](Assets/FunCourt/Scripts/UiKit.cs) |
+| 03　GPS 與地圖 | [道路地圖](Assets/FunCourt/Scripts/RoadMap.cs) · [地點照片](Assets/FunCourt/Resources/PlacePhotos) |
+| 04　拍攝與動態 | [媒體拍攝](Assets/FunCourt/Scripts/MediaCapture.cs) · [雲端設定](Cloud/README.md) |
+| 05　AR 到訪 | [圖卡追蹤](Assets/FunCourt/Scripts/ArVisitController.cs) · [列印圖卡，寬 18 公分](Assets/FunCourt/Resources/VisitTarget.png) |
+| 06　主場景與整合 | [首頁與導覽列 Prefabs](Assets/FunCourt/Prefabs) · [操作流程](Assets/FunCourt/Scripts/ExploreView.cs) |
 
-可在「附近」檢視道路地圖，或在地點頁開啟 Google Maps。GPS 用來計算目前位置與地點的直線距離，拒絕授權仍可指定區域。地圖圖磚需要網路。
+完整專案已含六個模組。個別匯出可選 **Fun Court → Export**。重新組裝後，選 **Fun Court → Validate assembled project** 檢查場景、圖卡及地點資料。
 
-到訪互動使用 [共用海報](Assets/FunCourt/Resources/VisitTarget.png)（實體寬 18 公分）。選「我的」再選「嶺東 AR 拍攝與動態」，區分展示拍攝與 GPS 近距模式。圖卡用來顯示 3D 徽章，不負責搜尋地點。手機定位、圖卡追蹤與錄影待實機驗證。
+## 手機版
 
-## 六個 Unity 模組
+安裝 Android Build Support、SDK、NDK 與 OpenJDK，切換 Android 平台後選 **Fun Court → Build Android APK**。輸出位於 `Builds/FunCourt-0.3.0.apk`。支援目標為 Android 8 以上 ARM64，圖卡互動需支援 ARCore。
 
-下表依建議匯入順序排列。組員可從完整專案的 **Fun Court > Export** 選取自己的編號，另存一份 `.unitypackage`。各模組共用前面匯入的程式與素材，主場景在第 06 包。
+- GPS 可改用指定區域。依直線距離排序，每個合格地點的抽中機率相同。64 筆費用待確認，預算嚴格時可關閉未知費用。
+- 「不喜歡」需本人按兩次確認。個人清單在手機分開保存，恢復前不參與抽選。暫無跨裝置會員同步。
+- 公開原始碼預設只存本機草稿。手機 GPS、圖卡辨識、錄影與跨裝置發布仍待實機驗證。
 
-| 編號 | 內容 | 主要檔案 |
-| --- | --- | --- |
-| 01 | 地點篩選、個人排除與抽選 | Core.cs、places.json |
-| 02 | 品牌、美術、字型與介面 | UiKit.cs、AppBrand.cs、Logo、主視覺 |
-| 03 | GPS、道路地圖與地點照片 | LocationController.cs、RoadMap.cs、PlacePhoto.cs、67 張照片 |
-| 04 | 照片、影片與地點動態 | MediaCapture.cs、CommunityClient.cs、Android 拍攝外掛 |
-| 05 | 到訪互動 | ArVisitController.cs、VisitLibrary、圖卡與徽章材質、XR 設定 |
-| 06 | 主場景與整合 | Main.unity、FunCourtApp.cs、FunCourtSocial.cs、建置與匯出工具 |
+[地點及照片來源](DataSources/README.md) · [照片署名](DataSources/photo-sources.json) · [字型授權](Assets/FunCourt/Resources/FONT-LICENSE.txt) · 地圖 © [OpenStreetMap 貢獻者](https://www.openstreetmap.org/copyright)
 
-## 資料與服務
-
-- [67 筆地點](Assets/FunCourt/Resources/places.json)隨專案提供。64 筆費用未確認，未知費用不代表免費。見[來源與署名](DataSources/README.md)及[逐張照片紀錄](DataSources/photo-sources.json)。
-- [篩選與抽選程式](Assets/FunCourt/Scripts/Core.cs)依地點 ID 去重，排除個人不喜歡的地點，再檢查類別、費用、半徑與搜尋字詞。清單依直線距離排序，抽選用 `Random.Next(候選數)` 取一個索引，無候選時不抽選。
-- 個人排除與收藏用 `ProfileStore` 分檔存於手機的 `persistentDataPath/profiles`。目前有兩份本機清單，沒有會員登入或跨裝置同步。標記方式為按鈕二次確認，沒有 LLM 或理由下拉選單。
-- 公開專案預設關閉雲端讀寫。照片及短片先留在本機草稿。要自行部署可參照[地點動態說明](Cloud/README.md)。雲端動態與個人排除分開保存。
-- [字型授權](Assets/FunCourt/Resources/FONT-LICENSE.txt)隨附。地圖資料來自 [OpenStreetMap 貢獻者](https://www.openstreetmap.org/copyright)。
-
-## 驗證
-
-Unity 依編號匯出 6 個套件，並在另一個只保留必要設定與套件清單的專案依序匯入。116 個檔案的內容及 GUID 均相符。重新開啟主場景後，已在編輯器播放模式檢查探索、裁決與個人頁。完整手機測試仍待進行。
-
-在專案根目錄用 PowerShell 分別執行 `./Tests/Run-CoreTests.ps1`、`./Tests/Run-MediaTests.ps1` 和 `./Tests/Run-DraftStorageTests.ps1`。照片資料可用 `python Tests/test_places.py` 檢查，雲端規則可用 `node Tests/cloud.test.js` 離線檢查。
