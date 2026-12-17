@@ -113,7 +113,8 @@ namespace FunCourt.Editor
             var loc=Tap(top,"Location",Hex("39516B"),28,469,31,319,88);
             Box(loc,"Inside",Surface,26,2,2,315,84);Symbol(loc,"pin",White,19,25,38);
             Center(loc,"Area","嶺東周邊",29,White,51,0,207,87,true);Icon(loc,"down",White,259,28,32);
-            var camera=Tap(top,"Camera",Color.clear,36,819,25,98,98);Symbol(camera,"camera",White,22,22,54);
+            var camera=Tap(top,"Camera",Card,26,810,29,120,90);
+            Center(camera,"Label","AR",37,Cyan,0,0,120,90,true);
             var profile=Tap(top,"Profile",Hex("455977"),48,955,29,90,90);
             Box(profile,"Circle",Card,45,3,3,84,84);Symbol(profile,"user",Lime,20,20,50);
             var search=a.discoveryBar=Rect("Search and Categories",safe);At(search,0,149,1080,205);
@@ -156,6 +157,15 @@ namespace FunCourt.Editor
             var stack=a.exploreList=Scroll(safe,356,166);stack.name="Results";
             a.home=(RectTransform)stack.parent;a.home.name="Page 探索";
             var layout=stack.GetComponent<VerticalLayoutGroup>();layout.padding.top=15;layout.spacing=21;
+            var visit=Tap(stack,"AR Visit",Hex("246470"),32,0,0,1008,173);Height(visit,173);
+            Box(visit,"Plate",Surface,30,3,3,1002,167);
+            var lens=Box(visit,"Lens",Hex("103743"),28,28,27,119,119);
+            Symbol(lens,"camera",Cyan,26,26,67);
+            Copy(visit,"Title","AR 到訪",46,Cyan,176,14,494,73,true);
+            Copy(visit,"Caption","GPS 150 公尺內  ·  徽章自動出現",29,White,177,88,518,58);
+            var open=Box(visit,"Action",Cyan,44,727,41,250,91);
+            Center(open,"Caption","開啟 AR",31,Bg,16,0,164,91,true);
+            Symbol(open,"arrow",Bg,176,24,43);
             var hero=Spawn(banner,stack);hero.name="Map Banner";
             var row=Item(stack,77);row.name="Result Heading";
             Symbol(row,"spark",Lime,0,10,56);

@@ -44,6 +44,7 @@ namespace FunCourt.Editor
             Pair("primary",UI.Bg,UI.Lime);Pair("secondary",UI.White,UI.Card);
             Pair("main_text",UI.White,UI.Bg);Pair("map_label",UI.White,UI.Surface);
             Pair("map_link",UI.Lime,UI.Card);Pair("notice",UI.White,UI.Line);
+            Pair("ar_button",UI.Bg,UI.Cyan);Pair("ar_title",UI.Cyan,UI.Surface);
             Pair("details",UI.Muted,UI.Bg);Pair("search",UI.TitleInk,UI.SearchPaper);
             Pair("attribution",UI.Bg,UI.SearchPaper);Pair("location",UI.White,UI.Hex("071728"));
             foreach(var category in FunCourtApp.Categories)
@@ -71,6 +72,7 @@ namespace FunCourt.Editor
                     Require(GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(g.gameObject)==0,"場景有遺失程式");
                 var app=roots.SelectMany(g=>g.GetComponentsInChildren<FunCourtApp>(true)).Single();
                 Require(app.mainCanvas && app.home && app.exploreList && app.cardPrefab && app.navigation && app.discoveryBar && app.topBar && app.searchBox,"首頁引用不完整");
+                Require(app.exploreList.Find("AR Visit")?.GetComponent<UnityEngine.UI.Button>() != null, "首頁缺少 AR 到訪入口");
                 Require(app.navigation.Find("裁決")!=null && app.exploreList.Find("Map Banner")!=null,"首頁 Prefab 遺失");
                 Require(app.searchBox.placeholder.color==UI.OnPaper && app.searchBox.targetGraphic.color==UI.SearchPaper,"搜尋顏色不同步");
                 var price=app.cardPrefab.Find("Price").GetComponent<UnityEngine.UI.Text>();
@@ -100,6 +102,19 @@ namespace FunCourt.Editor
                 Require(pool.Count==3 && !pool.Any(x=>x.name=="彩虹村"),"排除彩虹村後應剩 3 筆");
                 f.includeUnknownPrice=false;
                 Require(Recommendation.Random(list,f,blocked,new System.Random(1))==null,"費用全未知時不得抽出地點");
+                Require(NearbyVisit.ValidFix(24,120,5,0) && !NearbyVisit.ValidFix(24,120,51,0) &&
+                        !NearbyVisit.ValidFix(24,120,10,31) && !NearbyVisit.ValidFix(double.NaN,120,10,0),"GPS 精度與有效期");
+                Require(NearbyVisit.InRange(150) && !NearbyVisit.InRange(150.001) && !NearbyVisit.InRange(double.NaN),"GPS 範圍邊界");
+                foreach(var spot in list)
+                {
+                    var none=new System.Collections.Generic.HashSet<string>();
+                    var match=NearbyVisit.Nearest(list,none,spot.latitude,spot.longitude,spot.id,out double exact);
+                    Require(match==spot && exact==0,"GPS 座標對應 "+spot.id);
+                    none.Add(spot.id);
+                    Require(NearbyVisit.Nearest(list,none,spot.latitude,spot.longitude,null,out _)!=spot,"GPS 已排除地點");
+                    Require(NearbyVisit.Nearest(list,none,spot.latitude,spot.longitude,spot.id,out _)==null,"已排除的指定地點");
+                }
+                Debug.Log("FUNCOURT_GPS_PASS places=67 radius=150 blocked=67 stale=31 accuracy=51");
                 Debug.Log("FUNCOURT_VALIDATE_PASS Main=1 missingScripts=0 places=67 photos=67 markers=1 radius1=3 radius3=7 art=4 afterExclude=3 knownPrices=0");
             }
             finally {if(opened) EditorSceneManager.CloseScene(scene,true);}

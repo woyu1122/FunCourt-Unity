@@ -16,6 +16,28 @@ public static class FunCourtCoreTests
     {
         passed=0;failed=0;messages=new List<string>();directory=Path.Combine(Path.GetTempPath(),"funcourt-tests-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(directory);
         try {
+            Test("GPS radius includes exactly 150 metres",()=>{
+                Assert(NearbyVisit.InRange(150) && !NearbyVisit.InRange(150.01) && !NearbyVisit.InRange(-1),"bad boundary");
+            });
+            Test("GPS rejects stale, inaccurate, or invalid fixes",()=>{
+                Assert(NearbyVisit.ValidFix(24,120,50,30),"boundary should pass");
+                Assert(!NearbyVisit.ValidFix(24,120,50,31) && !NearbyVisit.ValidFix(24,120,51,0),"bad fix accepted");
+                Assert(!NearbyVisit.ValidFix(24,120,0,0) && !NearbyVisit.ValidFix(double.NaN,120,1,0),"invalid position accepted");
+            });
+            Test("GPS picks the nearest eligible place in an overlap",()=>{
+                var places=new[]{P("next",lat:24.181),P("closest"),P("far",lat:24.20)};
+                double m;
+                var selected=NearbyVisit.Nearest(places,Ban("closest"),24.18,120.65,null,out m);
+                Assert(selected.id=="next" && m>110 && m<112,"excluded place selected");
+                Assert(NearbyVisit.Nearest(places,Ban(),24.18,120.65,null,out m).id=="closest","wrong nearest");
+            });
+            Test("A named visit never falls back to a different place",()=>{
+                var places=new[]{P("near"),P("far",lat:24.20)};
+                double m;
+                Assert(NearbyVisit.Nearest(places,Ban(),24.18,120.65,"far",out m).id=="far" && !NearbyVisit.InRange(m),"wrong match");
+                Assert(NearbyVisit.Nearest(places,Ban("near"),24.18,120.65,"near",out m)==null,"blocked place revived");
+                Assert(NearbyVisit.Nearest(places,null,24.18,120.65,null,out m)==null,"missing profile must not match");
+            });
             Test("Eligible places remain and sort by distance",()=>{var r=Recommendation.Filter(new[]{P("far",100,"體驗",24.20),P("near")},F(),Ban());Assert(r.Count==2 && r[0].id=="near","expected near then far");});
             Test("Banned place excluded even if only candidate",()=>{var r=Recommendation.Filter(new[]{P("x")},F(),Ban("x"));Assert(r.Count==0,"must not revive BAN");});
             Test("Random never returns a banned candidate",()=>{for(int i=0;i<10;i++){var p=Recommendation.Random(new[]{P("x"),P("y")},F(),Ban("x"),new Random(i));Assert(p!=null&&p.id=="y","expected y");}});

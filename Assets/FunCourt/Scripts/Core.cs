@@ -32,6 +32,33 @@ namespace FunCourt
             return 6371.0088*2*Math.Asin(Math.Sqrt(Math.Max(0,Math.Min(1,h))));
         }
     }
+    // Shared by live GPS and the interactive route in the editor. A selected
+    // area or a manual map position is never a location fix.
+    public static class NearbyVisit
+    {
+        public const int Radius = 150;
+        public static bool ValidFix(double lat,double lon,double accuracy,double age)
+        {
+            return Geo.Valid(lat,lon) && accuracy>0 && accuracy<=50 && age>=-5 && age<=30;
+        }
+        public static Place Nearest(IEnumerable<Place> places,ISet<string> excluded,
+                                    double lat,double lon,string onlyId,out double metres)
+        {
+            metres=double.PositiveInfinity;
+            Place best=null;
+            if(places==null || excluded==null || !Geo.Valid(lat,lon))return null;
+            foreach(var p in places)
+            {
+                if(p==null || string.IsNullOrWhiteSpace(p.id) || excluded.Contains(p.id) ||
+                   (onlyId!=null && p.id!=onlyId))continue;
+                double d=Geo.DistanceKm(lat,lon,p.latitude,p.longitude)*1000;
+                if(d>=metres)continue;
+                metres=d;best=p;
+            }
+            return best;
+        }
+        public static bool InRange(double metres) => metres>=0 && metres<=Radius;
+    }
     public static class Recommendation
     {
         public static List<Place> Filter(IEnumerable<Place> places, Filters filters, ISet<string> banned)

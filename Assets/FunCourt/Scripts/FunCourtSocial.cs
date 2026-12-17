@@ -5,8 +5,79 @@ namespace FunCourt {
   void SetupSocial(){capture=gameObject.AddComponent<MediaCapture>();community=gameObject.AddComponent<CommunityClient>();capture.Notice+=Toast;capture.Ready+=OnMediaReady;}
   void OnMediaReady(MediaDraft draft){if(!IsARActive())Composer(draft);}
   bool IsARActive(){var ar=GetComponent<ArVisitController>();return ar!=null&&ar.IsActive;}
-  public void OpenAR(Place p){if(Store==null||Store.Banned.Contains(p.id))return;var c=Modal("AR 拍攝與到訪");Heading(c,p.name,"把這裡的樂子，留下來。");var image=UI.Item(c,360);PlacePhoto.Create(image,p,0,0,1008,360);Paragraph(c,"對準海報顯示徽章，或拍照、錄製 20 秒無聲短片。",95);ActionItem(c,"開啟 AR 拍攝",()=>StartARFor(p,true),UI.Lime);ActionItem(c,"驗證附近 GPS 後開啟",()=>Location.Locate(msg=>{Toast(msg);if(c==null||!c.gameObject.activeInHierarchy)return;if(Location.IsNear(p.latitude,p.longitude))StartARFor(p,false);else Toast("尚未確認抵達，可使用 AR 展示拍攝。");}),UI.Card);ActionItem(c,"從相簿選照片／影片",()=>PickFor(p),UI.Card);Paragraph(c,"圖卡互動需支援 ARCore 的手機。未驗證定位的拍攝不代表實際到訪。影片錄製前，Android 會要求這次錄影授權。",175);}
-  void StartARFor(Place p,bool demo){if(capture.Busy){Toast("請先完成目前拍攝。");return;}CloseModal();capture.Configure(p,profile,true);var ar=GetComponent<ArVisitController>()??gameObject.AddComponent<ArVisitController>();ar.Begin(canvas,()=>Render(),demo,p,capture,Composer);}
+  public void OpenAR(Place p,bool nearby=false)
+  {
+      if(Store==null || Store.Banned.Contains(p.id))return;
+      var c=Modal("AR 到訪");
+      Heading(c,nearby?"走近地點，解鎖徽章":p.name,
+          nearby?"GPS 自動找最近的地點，免掃圖卡。":"距離這裡 150 公尺內，徽章就會出現。");
+      var radar=UI.Item(c,260);
+      UI.Fill(UI.Panel(radar,"Visit radius",UI.Surface,32).rectTransform);
+      UI.At(UI.Label(radar,"150 m",69,UI.Cyan,TextAnchor.MiddleCenter,true).rectTransform,10,36,336,107);
+      UI.At(UI.Label(radar,"GPS 感應範圍",27,UI.Muted,TextAnchor.MiddleCenter).rectTransform,10,147,336,60);
+      UI.At(UI.Panel(radar,"Rule",UI.Line,2).rectTransform,351,49,3,162);
+      UI.At(UI.Label(radar,"靠近就顯示",41,UI.White,TextAnchor.MiddleLeft,true).rectTransform,399,32,587,77);
+      UI.At(UI.Label(radar,"開啟定位與相機，靠近時會看到 3D 徽章。離開範圍後自動隱藏。",30,UI.Muted,TextAnchor.MiddleLeft).rectTransform,400,109,564,115);
+#if UNITY_EDITOR
+      ActionItem(c,"預覽 GPS 到訪",()=>StartARFor(p,false,nearby),UI.Lime);
+      Paragraph(c,"Unity 模擬路線  ·  "+p.name+"\n可切換走近、離開，觀察徽章變化。",109);
+#else
+      ActionItem(c,nearby?"開啟附近 AR":"開啟此地 GPS 到訪",()=>{
+          if(Location.Busy){Toast("定位中，請稍後再試。");return;}
+          StartARFor(p,false,nearby);
+      },UI.Lime);
+      Paragraph(c,"只在此畫面使用精確定位。GPS 誤差超過 50 公尺時，請移至開闊處。",106);
+#endif
+      if(!nearby)
+      {
+          ActionItem(c,"查看地點動態",()=>Feed(p),UI.Card);
+#if !UNITY_EDITOR
+          ActionItem(c,"從相簿選照片／影片",()=>PickFor(p),UI.Card);
+#endif
+      }
+      ActionItem(c,"改用圖卡辨識",()=>CardVisit(p),UI.Card);
+  }
+  void CardVisit(Place p)
+  {
+      if(Store==null||Store.Banned.Contains(p.id))return;
+      var c=Modal("圖卡辨識");
+      Heading(c,p.name,"對準樂子圖卡，讓 3D 徽章出現在眼前。");
+      var image=UI.Item(c,335);
+      PlacePhoto.Create(image,p,0,0,1008,335);
+      var main=UI.Item(c,374);
+      UI.Fill(UI.Panel(main,"AR Guide",UI.Surface,32).rectTransform);
+      var poster=UI.Rect("Visit Target",main).gameObject.AddComponent<RawImage>();
+      poster.texture=Resources.Load<Texture2D>("VisitTarget");
+      poster.raycastTarget=false;
+      UI.At(poster.rectTransform,32,32,248,310);
+      void Line(string text,float y,int size,Color color,bool bold=false)
+      {
+          var t=UI.Label(main,text,size,color,TextAnchor.MiddleLeft,bold);
+          UI.At(t.rectTransform,320,y,660,66);
+      }
+      Line("樂子裁決所  ·  辨識圖卡",28,37,UI.Cyan,true);
+      Line("01   將左側海報印成寬 18 公分的圖卡",109,29,UI.White);
+      Line("02   打開手機相機，讓圖卡完整入鏡",182,29,UI.White);
+      Line("03   移動圖卡，看徽章跟著轉動",255,29,UI.White);
+#if UNITY_EDITOR
+      ActionItem(c,"開始 3D 互動預覽",()=>StartARFor(p,true),UI.Lime);
+      Paragraph(c,"Unity 模擬圖卡移動。實際辨識、拍照與錄影需使用支援 ARCore 的 Android 手機。",126);
+#else
+      ActionItem(c,"開啟 AR 拍攝",()=>StartARFor(p,true),UI.Lime);
+      Paragraph(c,"需支援 ARCore。可拍照或錄製 20 秒無聲短片，確認後再分享。未驗證 GPS 的拍攝不列入到訪。",158);
+#endif
+      ActionItem(c,"查看地點動態",()=>Feed(p),UI.Card);
+  }
+  void StartARFor(Place p,bool demo,bool nearby=false)
+  {
+      if(capture.Busy){Toast("請先完成目前拍攝。");return;}
+      if(Store==null || Store.Banned.Contains(p.id))return;
+      try{capture.Configure(p,profile,true);}
+      catch(Exception){Toast("請檢查手機儲存空間，再試一次。");return;}
+      CloseModal();
+      var ar=GetComponent<ArVisitController>()??gameObject.AddComponent<ArVisitController>();
+      ar.Begin(canvas,Render,demo,p,capture,Composer,nearby,profile,Places,Store.Banned);
+  }
   void PickFor(Place p){if(capture.Busy){Toast("請先完成目前拍攝。");return;}capture.Configure(p,profile,false);capture.Pick();}
   void Composer(MediaDraft d){var p=Places.FirstOrDefault(x=>x.id==d.placeId);if(p==null){Toast("原地點已不在資料中，草稿保留。");return;}var c=Modal("發布地點動態");Heading(c,p.name,d.mime=="video/mp4"?"短片 · "+d.seconds.ToString("0.0")+" 秒":"照片 · 已保留本機草稿");
    var preview=UI.Item(c,540);ShowLocalPhoto(preview,d.thumbnail,1008,540);if(d.mime=="video/mp4")ActionItem(c,"播放本機影片",()=>Handheld.PlayFullScreenMovie("file://"+d.path,Color.black,FullScreenMovieControlMode.Full,FullScreenMovieScalingMode.AspectFit),UI.Card);

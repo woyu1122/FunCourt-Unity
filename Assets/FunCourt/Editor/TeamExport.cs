@@ -20,10 +20,10 @@ namespace FunCourt.Editor
             new[]{ "Scripts/LocationController.cs", "Scripts/RoadMap.cs", "Scripts/PlacePhoto.cs", "Resources/PlacePhotos/" },
             new[]{ "Scripts/CommunityClient.cs", "Scripts/MediaCapture.cs", "Scripts/MediaRules.cs", "Scripts/DraftStorage.cs",
                 "Resources/CloudConfig.json", "Assets/Plugins/Android/funcourt-media.aar", "Editor/AndroidManifestPostprocessor.cs" },
-            new[]{ "Scripts/ArVisitController.cs", "Resources/BadgeMaterial.mat", "Resources/VisitLibrary.asset",
+            new[]{ "Scripts/ArNearby.cs", "Scripts/ArPreview.cs", "Scripts/VisitModel.cs", "Resources/VisitMetal.shader", "Scripts/ArVisitController.cs", "Resources/BadgeMaterial.mat", "Resources/VisitLibrary.asset",
                 "Resources/VisitTarget.png", "Settings/XR.asset", "Assets/XR/" },
             new[]{ "Scenes/Main.unity", "Prefabs/", "Scripts/ExploreView.cs", "Editor/SceneLayout.cs", "Editor/PreviewRun.cs", "Scripts/FunCourtApp.cs", "Scripts/FunCourtSocial.cs", "Editor/BuildTools.cs",
-                "Editor/TeamExport.cs", "Editor/TeamCheck.cs", "Editor/PreviewTools.cs", "Editor/LaunchPreviewCapture.cs",
+                "Editor/TeamExport.cs", "Editor/TeamCheck.cs", "Editor/ProjectStart.cs", "Editor/PreviewTools.cs", "Editor/LaunchPreviewCapture.cs",
                 "Assets/Settings/", "Assets/InputSystem_Actions.inputactions" }
         };
 

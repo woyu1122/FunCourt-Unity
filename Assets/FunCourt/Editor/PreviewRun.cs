@@ -88,7 +88,7 @@ public static class PreviewRun
         es.RaycastAll(ev,results);
         var hit=results.Count>0?results[0].gameObject.GetComponentInParent<Button>():null;
         if(hit!=button)throw new Exception("Hit test failed: "+button.name+" at "+pos+" hit "+(hit==null?"null":hit.name));
-        var dot=UI.Panel(app.mainCanvas.transform,"Touch",Color.white,65);
+        var dot=UI.Panel(button.GetComponentInParent<Canvas>().rootCanvas.transform,"Touch",Color.white,65);
         var ring=UI.Icon(dot.transform,"ring",UI.Cyan,0,0,122);UI.Fill(ring.rectTransform);
         for(int i=0;i<7;i++){
             float z=i/7f;float d=55+z*84;
@@ -108,6 +108,29 @@ public static class PreviewRun
         yield return new WaitForSecondsRealtime(2);
         a.StartCoroutine(AppBrand.Intro(a.mainCanvas));
         yield return Record(74);Shot("home");
+        yield return Tap(a.exploreList.Find("AR Visit").GetComponent<Button>(),58);Shot("ar");
+        yield return Tap(Find("預覽 GPS 到訪"),36);Shot("far");
+        Check(!GameObject.Find("Fun Court 3D Badge"),"Outside GPS radius");
+        yield return Tap(Find("走近地點"),79);Shot("near");
+        Check(GameObject.Find("Fun Court 3D Badge")!=null,"Entered radius");
+        yield return Tap(Find("離開範圍"),61);Shot("away");
+        Check(!GameObject.Find("Fun Court 3D Badge"),"Left radius");
+        yield return Tap(Find("走近地點"),65);
+        Check(GameObject.Find("Fun Court 3D Badge")!=null,"Reentered radius");
+        yield return Tap(Find("結束預覽"),20);
+        Debug.Log("QA GPS frames "+frame);
+        yield return Tap(a.topBar.Find("Camera").GetComponent<Button>(),18);
+        yield return Tap(Find("改用圖卡辨識"),38);Shot("card");
+        yield return Tap(Find("開始 3D 互動預覽"),68);Shot("viewfinder");
+        Check(GameObject.Find("Fun Court 3D Badge")!=null,"3D badge in preview");
+        yield return Tap(Find("旋轉圖卡"),38);Shot("rotate");
+        yield return Tap(Find("移開圖卡"),39);Shot("lost");
+        Check(GameObject.Find("Fun Court 3D Badge")==null,"Preview lost");
+        yield return Tap(Find("放回圖卡"),62);Shot("returned");
+        Check(GameObject.Find("Fun Court 3D Badge")!=null,"Preview recovered");
+        yield return Tap(Find("結束預覽"),24);
+        Check(a.mainCanvas.enabled && !GameObject.Find("AR Overlay"),"Preview exit");
+        Debug.Log("QA AR frames "+frame);
         yield return Tap(a.exploreList.Find("Map Banner").GetComponent<Button>(),60);Shot("map");
         var tile=GameObject.Find("Place ltu-chunan");
         var labels=tile.GetComponentsInChildren<Text>();
@@ -137,11 +160,6 @@ public static class PreviewRun
         yield return Tap(a.navigation.Find("探索").GetComponent<Button>(),40);
         Debug.Log("QA film frames "+frame);
         Time.captureFramerate=0;
-        a.topBar.Find("Camera").GetComponent<Button>().onClick.Invoke();yield return new WaitForSecondsRealtime(.5f);yield return endFrame;Shot("ar");
-        Find("開啟 AR 拍攝").onClick.Invoke();yield return new WaitForSecondsRealtime(.5f);yield return endFrame;Shot("viewfinder");
-        var rec=Find("錄影／停止");
-        Check(!rec.interactable && rec.GetComponentInChildren<Text>().color==UI.White && rec.targetGraphic.color==UI.OnPaper,"Camera unavailable");
-        a.GetComponent<ArVisitController>().End();
     }
 
 
@@ -183,8 +201,24 @@ public static class PreviewRun
         Check(Find("查看地點")!=null,"Draw");
         a.Go("探索");yield return wait;
         a.topBar.Find("Camera").GetComponent<Button>().onClick.Invoke();yield return wait;yield return end;Shot("ar");
-        Find("開啟 AR 拍攝").onClick.Invoke();yield return wait;yield return end;Shot("viewfinder");
+        Find("改用圖卡辨識").onClick.Invoke();yield return wait;
+        Find("開始 3D 互動預覽").onClick.Invoke();yield return new WaitForSecondsRealtime(1.65f);yield return end;Shot("viewfinder");
         Check(GameObject.Find("AR Overlay")!=null,"AR overlay");
+        var model=GameObject.Find("Fun Court 3D Badge");
+        Check(model!=null && model.activeInHierarchy,"Badge");
+        var old=model.transform.parent.localRotation;
+        Find("旋轉圖卡").onClick.Invoke();yield return new WaitForSecondsRealtime(.85f);yield return end;Shot("rotate");
+        Check(Quaternion.Angle(old,model.transform.parent.localRotation)>55,"Rotate");
+        Find("移開圖卡").onClick.Invoke();yield return new WaitForSecondsRealtime(.9f);yield return end;Shot("lost");
+        Check(!model.activeInHierarchy,"Tracking loss");
+        Find("放回圖卡").onClick.Invoke();yield return new WaitForSecondsRealtime(1.4f);
+        Check(model.activeInHierarchy,"Tracking recovery");
+        Find("結束預覽").onClick.Invoke();yield return wait;
+        Check(a.mainCanvas.enabled && !GameObject.Find("AR Overlay"),"Return from AR");
+        a.exploreList.Find("AR Visit").GetComponent<Button>().onClick.Invoke();yield return wait;
+        Find("改用圖卡辨識").onClick.Invoke();yield return wait;
+        Find("開始 3D 互動預覽").onClick.Invoke();yield return new WaitForSecondsRealtime(1.25f);
+        Check(GameObject.Find("Fun Court 3D Badge")!=null,"Preview re-entry");
         a.GetComponent<ArVisitController>().End();yield return wait;
         a.Go("探索");yield return wait;
         a.discoveryBar.Find("Filters").GetComponent<Button>().onClick.Invoke();

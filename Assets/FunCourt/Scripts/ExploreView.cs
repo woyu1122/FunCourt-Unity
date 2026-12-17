@@ -64,6 +64,7 @@ namespace FunCourt
             for(int i=0;i<Sections.Length;i++){
                 string name=Sections[i];Hook(navigation,name,()=>Go(name));
             }
+            if (exploreList.Find("AR Visit") != null) Hook(exploreList,"AR Visit",Campus);
             Hook(exploreList,"Map Banner",()=>Go("附近"));
             Hook(exploreList,"Result Heading/Mode",()=>Go("裁決"));
             Hook(exploreList,"Load More",()=>{visible+=PageSize;RefreshGrid(false);});
@@ -74,9 +75,10 @@ namespace FunCourt
         }
         void Campus(){
             if(Store==null){Toast("請先恢復本機清單。");return;}
-            var ltu=Places.First(p=>p.id=="ltu-chunan");
-            if(Store.Banned.Contains(ltu.id)){Toast("你已排除嶺東校區，可到「我的」恢復候選。");return;}
-            OpenAR(ltu);
+            var sample=Places.FirstOrDefault(p=>p.id=="ltu-chunan"&&!Store.Banned.Contains(p.id))
+                ?? Places.FirstOrDefault(p=>!Store.Banned.Contains(p.id)&&Geo.Valid(p.latitude,p.longitude));
+            if(sample==null){Toast("目前沒有可探索的地點。");return;}
+            OpenAR(sample,true);
         }
         void CommitSearch(string value){
             editingSearch=false;
@@ -147,6 +149,8 @@ namespace FunCourt
         }
         void RefreshGrid(bool reset)
         {
+            var visit=exploreList.Find("AR Visit");
+            if(visit!=null)visit.gameObject.SetActive(string.IsNullOrEmpty(Filter.search));
             var items=Candidates(); int count=Math.Min(visible,items.Count);
             SetTitle(exploreList,"Map Banner/Summary",(usingGPS?"目前位置":area.Replace("嶺東科技大學周邊","嶺東周邊"))+"  ·  "+Filter.radiusKm+" km\n"+items.Count+" 個地點符合條件");
             SetTitle(exploreList,"Result Heading/Count",items.Count.ToString("00"));

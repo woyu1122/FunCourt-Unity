@@ -39,6 +39,7 @@ namespace FunCourt {
         void ApplySafeArea(){
             var a=lastSafe=Screen.safeArea;lastScreen=new Vector2(Screen.width,Screen.height);
             if(Screen.width<=0||Screen.height<=0)return;
+            if(a.width<1||a.height<1)a=new Rect(0,0,Screen.width,Screen.height);
             safe.anchorMin=new Vector2(a.x/Screen.width,a.y/Screen.height);safe.anchorMax=new Vector2(a.xMax/Screen.width,a.yMax/Screen.height);safe.offsetMin=safe.offsetMax=Vector2.zero;
             var scale=canvas.GetComponent<CanvasScaler>();
             scale.referenceResolution=new Vector2(1080f*Screen.width/Mathf.Max(1,a.width),1920f);
@@ -236,7 +237,7 @@ namespace FunCourt {
                 UI.Icon(btn.transform,"arrow",UI.Muted,917,39,42);
             }
             Link("ban","管理不喜歡清單",BanModal);
-            Link("camera","嶺東 AR 拍攝與動態",Campus);
+            Link("camera","附近 AR 到訪與拍攝",Campus);
             Link("art","我的拍攝草稿",DraftModal);
             Link("user","切換本機使用者",ProfileModal);
             Link("spark","資料來源與版本",AboutModal);
@@ -246,6 +247,6 @@ namespace FunCourt {
         void ConfirmBan(Place p){var c=Modal("不喜歡這裡");var frame=UI.Item(c,406);PlacePhoto.Create(frame,p,0,0,1008,406,32);Heading(c,"不再抽到這裡？",p.name);Paragraph(c,"只對你隱藏。隨時可到「我的」恢復候選。",106);ActionItem(c,"確認不喜歡",()=>Mutate(()=>Store.Ban(p.id),()=>{CloseModal();Render();Toast("已排除「"+p.name+"」，候選清單已更新。");}),UI.Attention);ActionItem(c,"再想一下",()=>Details(p),UI.Card);}
         void AreaModal(){var c=Modal("從哪裡找樂子");Paragraph(c,"選擇 GPS 定位，或直接探索指定區域。",85);ActionItem(c,Location.Busy?"定位中…":"使用目前 GPS 位置",()=>{if(Location.Busy){Toast("正在定位…");return;}Toast("正在定位…");Location.Locate(message=>{if(c==null || !c.gameObject.activeInHierarchy)return;if(Location.HasFix){Filter.latitude=Location.Latitude;Filter.longitude=Location.Longitude;usingGPS=true;area="目前位置";verdict=null;CloseModal();Render();}Toast(message);});},UI.Lime);string[] areas={"嶺東科技大學周邊","逢甲周邊","草悟道周邊","中央公園周邊"};double[] lats={24.13722,24.17951,24.14841,24.1800626},lons={120.60694,120.64632,120.66478,120.6560134};for(int i=0;i<areas.Length;i++){int j=i;ActionItem(c,areas[i],()=>{area=areas[j];Filter.latitude=lats[j];Filter.longitude=lons[j];usingGPS=false;verdict=null;CloseModal();Render();},UI.Card);}Paragraph(c,"指定區域只改變搜尋中心，不代表實際到訪。",100);}
         void ProfileModal(){var c=Modal("本機使用者");Paragraph(c,"每位使用者的不喜歡清單與收藏獨立保存。\n這是同一支手機的清單切換，並非線上帳號。",140);foreach(string name in new[]{"我的清單","朋友清單"}){string n=name;ActionItem(c,(profile==n?"✓  ":"")+n,()=>{profile=n;PlayerPrefs.SetString("activeProfile",n);PlayerPrefs.Save();LoadProfile();verdict=null;CloseModal();Render();},profile==n?UI.Lime:UI.Card);}}
-        void AboutModal(){var c=Modal("關於樂子裁決所");AppBrand.Logo(UI.Item(c,270),84,0,840);Heading(c,"找樂子，不踩雷。","Android MVP  /  0.3.1");Paragraph(c,"臺中策展樣本 "+Places.Length+" 筆，來源為臺中市觀光旅遊局開放資料；非完整商家資料庫。定位用於本機距離計算；道路地圖會向 OpenStreetMap 請求可見區域圖磚，服務端可得知所瀏覽區域及 IP。",210);Paragraph(c,"發布動態會將你選擇的照片／影片與文字上傳至專題 Google Drive，所有 App 使用者皆可查看。未按發布前，媒體只保留為本機草稿。",190);ActionItem(c,"查看資料來源",()=>Application.OpenURL("https://data.gov.tw/dataset/85008"),UI.Card);Paragraph(c,"地點更新日期：2026-10-29\n字體：Noto Sans TC · SIL OFL\n主視覺為概念插畫，並非實際街景。\n道路地圖：© OpenStreetMap contributors。\n地圖導航與官方連結會開啟外部應用程式。",230);}
+        void AboutModal(){var c=Modal("關於樂子裁決所");AppBrand.Logo(UI.Item(c,270),84,0,840);Heading(c,"找樂子，不踩雷。","Android MVP  /  0.3.2");Paragraph(c,"臺中策展樣本 "+Places.Length+" 筆，來源為臺中市觀光旅遊局開放資料；非完整商家資料庫。定位用於本機距離計算；道路地圖會向 OpenStreetMap 請求可見區域圖磚，服務端可得知所瀏覽區域及 IP。",210);Paragraph(c,"發布動態會將你選擇的照片／影片與文字上傳至專題 Google Drive，所有 App 使用者皆可查看。未按發布前，媒體只保留為本機草稿。",190);ActionItem(c,"查看資料來源",()=>Application.OpenURL("https://data.gov.tw/dataset/85008"),UI.Card);Paragraph(c,"地點更新日期：2026-10-29\n字體：Noto Sans TC · SIL OFL\n主視覺為概念插畫，並非實際街景。\n道路地圖：© OpenStreetMap contributors。\n地圖導航與官方連結會開啟外部應用程式。",230);}
     }
 }
