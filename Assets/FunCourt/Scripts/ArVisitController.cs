@@ -44,7 +44,7 @@ namespace FunCourt {
         }
         void MakeOverlay(){overlay=new GameObject("AR Overlay",typeof(Canvas),typeof(CanvasScaler),typeof(GraphicRaycaster));var c=overlay.GetComponent<Canvas>();c.renderMode=RenderMode.ScreenSpaceOverlay;c.sortingOrder=20;var s=overlay.GetComponent<CanvasScaler>();s.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;s.referenceResolution=new Vector2(1080,1920);s.matchWidthOrHeight=0;
             var safe=UI.Rect("Safe Area",overlay.transform);var a=Screen.safeArea;safe.anchorMin=new Vector2(a.x/Screen.width,a.y/Screen.height);safe.anchorMax=new Vector2(a.xMax/Screen.width,a.yMax/Screen.height);safe.offsetMin=safe.offsetMax=Vector2.zero;
-            var header=UI.Panel(safe,"Header",new Color(.015f,.05f,.085f,.91f),32);UI.At(header.rectTransform,30,20,1020,160);AppBrand.Logo(header.transform,150,0,300);UI.At(UI.Label(header.transform,target.name,32,UI.Lime,TextAnchor.MiddleCenter,true).rectTransform,470,20,520,70);UI.At(UI.Label(header.transform,demonstration?"AR 拍攝 · 未驗證實際到訪":"GPS 已確認附近，請掃描圖卡",25,UI.Muted,TextAnchor.MiddleCenter).rectTransform,150,95,820,45);var back=UI.Button(header.transform,"",UI.Card,UI.White,End);UI.At((RectTransform)back.transform,20,35,90,90);UI.Icon(back.transform,"back",UI.White,22,22,46);
+            var header=UI.Panel(safe,"Header",UI.Surface,32);UI.At(header.rectTransform,30,20,1020,160);AppBrand.Logo(header.transform,150,0,300);UI.At(UI.Label(header.transform,target.name,32,UI.Lime,TextAnchor.MiddleCenter,true).rectTransform,470,20,520,70);UI.At(UI.Label(header.transform,demonstration?"AR 拍攝 · 未驗證實際到訪":"GPS 已確認附近，請掃描圖卡",25,UI.Muted,TextAnchor.MiddleCenter).rectTransform,150,95,820,45);var back=UI.Button(header.transform,"",UI.Card,UI.White,End);UI.At((RectTransform)back.transform,20,35,90,90);UI.Icon(back.transform,"back",UI.White,22,22,46);
             var guide=UI.Rect("Viewfinder",safe);guide.anchorMin=guide.anchorMax=new Vector2(.5f,.53f);guide.pivot=new Vector2(.5f,.5f);guide.sizeDelta=new Vector2(780,780);
             for(int k=0;k<4;k++){
                 float x=k%2==0?0:780,y=k<2?0:780;
@@ -53,11 +53,23 @@ namespace FunCourt {
             }
             var info=UI.Panel(safe,"AR Status",UI.Surface,24);info.rectTransform.anchorMin=new Vector2(0,0);info.rectTransform.anchorMax=new Vector2(1,0);info.rectTransform.pivot=new Vector2(.5f,0);info.rectTransform.anchoredPosition=new Vector2(0,190);info.rectTransform.sizeDelta=new Vector2(-60,190);status=UI.Label(info.transform,"",30,UI.White,TextAnchor.MiddleCenter);UI.Fill(status.rectTransform,30,20,30,20);
             var bar=UI.Panel(safe,"Capture Controls",UI.Surface,30);bar.rectTransform.anchorMin=new Vector2(0,0);bar.rectTransform.anchorMax=new Vector2(1,0);bar.rectTransform.pivot=new Vector2(.5f,0);bar.rectTransform.anchoredPosition=new Vector2(0,30);bar.rectTransform.sizeDelta=new Vector2(-60,140);
-            var photo=UI.Button(bar.transform,"拍照",UI.Lime,UI.Bg,()=>capture.TakePhoto(c),32);UI.At((RectTransform)photo.transform,20,22,270,96);photoButton=photo;photo.interactable=false;
-            var record=UI.Button(bar.transform,"錄影／停止",UI.Pink,UI.White,()=>capture.ToggleRecording(),30);UI.At((RectTransform)record.transform,310,22,380,96);recordButton=record;record.interactable=false;
+            var photo=UI.Button(bar.transform,"拍照",UI.Lime,UI.Bg,()=>capture.TakePhoto(c),32);UI.At((RectTransform)photo.transform,20,22,270,96);photoButton=photo;CaptureStyle(photo,false,UI.Lime);
+            var record=UI.Button(bar.transform,"錄影／停止",UI.Attention,UI.Bg,()=>capture.ToggleRecording(),30);UI.At((RectTransform)record.transform,310,22,380,96);recordButton=record;CaptureStyle(record,false,UI.Attention);
             var pick=UI.Button(bar.transform,"相簿",UI.Card,UI.White,()=>capture.Pick(),32);UI.At((RectTransform)pick.transform,710,22,270,96);
         }
-        void OnCameraFrame(ARCameraFrameEventArgs args){if(photoButton!=null)photoButton.interactable=!capture.Busy;if(recordButton!=null)recordButton.interactable=!capture.Busy||capture.Recording;}
+        static void CaptureStyle(Button button,bool enabled,Color accent){
+            if(button==null)return;
+            var block=button.colors;block.disabledColor=Color.white;button.colors=block;
+            button.interactable=enabled;
+            button.targetGraphic.color=enabled?accent:UI.OnPaper;
+            var label=button.GetComponentInChildren<Text>();label.color=enabled?UI.Bg:UI.White;
+            label.font=UI.BoldFont;
+        }
+        void OnCameraFrame(ARCameraFrameEventArgs args){
+            if(photoButton!=null && photoButton.interactable==capture.Busy)CaptureStyle(photoButton,!capture.Busy,UI.Lime);
+            bool canRecord=!capture.Busy||capture.Recording;
+            if(recordButton!=null&&recordButton.interactable!=canRecord)CaptureStyle(recordButton,canRecord,UI.Attention);
+        }
         bool IsNearTarget(){var location=GetComponent<LocationController>();return location!=null&&location.IsNear(target.latitude,target.longitude);}
         void Update(){if(!active)return;if(Keyboard.current!=null&&Keyboard.current.escapeKey.wasPressedThisFrame){End();return;}if(capture.Recording){status.text="● 錄影中 · 最長 20 秒 · 無聲\n再次按錄影／停止即可完成";}if(images==null)return;ARTrackedImage visible=null;foreach(var image in images.trackables)if(image.trackingState==TrackingState.Tracking){visible=image;break;}if(visible!=null){if(badge==null)badge=MakeBadge();if(badge.parent!=visible.transform)badge.SetParent(visible.transform,false);badge.localPosition=Vector3.zero;badge.localRotation=Quaternion.Euler(0,Time.time*35,0);badge.gameObject.SetActive(true);if(!capture.Recording)status.text=(demonstration||!IsNearTarget())?"辨識成功！樂子徽章已出現。\n展示模式 · 不記錄實際到訪":"到訪互動完成！樂子徽章已出現。\n"+target.name;}else if(badge!=null){badge.gameObject.SetActive(false);if(!capture.Recording)status.text="暫時失去圖卡，請重新對準海報。";}}
         Transform MakeBadge(){var b=new GameObject("Fun Court 3D Badge").transform;Part(b,PrimitiveType.Cylinder,new Vector3(0,.006f,0),new Vector3(.14f,.005f,.14f),UI.Cyan);Part(b,PrimitiveType.Sphere,new Vector3(0,.075f,0),new Vector3(.09f,.09f,.04f),UI.Lime);Part(b,PrimitiveType.Sphere,new Vector3(0,.078f,-.022f),new Vector3(.035f,.035f,.012f),UI.Bg);var tip=Part(b,PrimitiveType.Cube,new Vector3(0,.035f,0),new Vector3(.045f,.045f,.025f),UI.Lime);tip.localRotation=Quaternion.Euler(0,0,45);for(int i=0;i<3;i++)Part(b,PrimitiveType.Sphere,new Vector3((i-1)*.03f,.14f+(i==1?.012f:0),0),new Vector3(.017f,.017f,.017f),UI.Pink);Part(b,PrimitiveType.Cube,new Vector3(0,.124f,0),new Vector3(.075f,.015f,.015f),UI.Pink);return b;}

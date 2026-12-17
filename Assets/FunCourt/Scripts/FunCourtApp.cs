@@ -62,15 +62,23 @@ namespace FunCourt {
         IEnumerator Fade(CanvasGroup g){for(float t=0;t<.22f;t+=Time.unscaledDeltaTime){if(g==null)yield break;g.alpha=Mathf.Clamp01(t/.22f);yield return null;}if(g!=null)g.alpha=1;}
         void Heading(Transform p,string title,string subtitle){var r=UI.Item(p,142);var lead=UI.Label(r,title,48,UI.White,TextAnchor.MiddleLeft,true);lead.resizeTextForBestFit=true;lead.resizeTextMinSize=32;lead.resizeTextMaxSize=48;UI.At(lead.rectTransform,0,0,1008,78);UI.At(UI.Label(r,subtitle,27,UI.Muted).rectTransform,0,83,1008,52);}
         void Paragraph(Transform p,string text,float height=100){var r=UI.Item(p,height);var copy=UI.Label(r,text,29,UI.Muted);UI.Fill(copy.rectTransform);copy.resizeTextForBestFit=true;copy.resizeTextMinSize=22;copy.resizeTextMaxSize=29;}
-        void ActionItem(Transform p,string label,Action a,Color color){var r=UI.Item(p,100);var b=UI.Button(r,label,color,color==UI.Lime||color==UI.Pink?UI.Bg:UI.White,a);UI.Fill((RectTransform)b.transform);}
+        void ActionItem(Transform p,string label,Action a,Color color){var r=UI.Item(p,100);var b=UI.Button(r,label,color,color==UI.Lime||color==UI.Attention?UI.Bg:UI.White,a);UI.Fill((RectTransform)b.transform);}
         string Budget(){return Filter.maxBudget<0?"預算不限":"NT$ "+Filter.maxBudget+" 以內";}
         public void PlaceCard(Transform parent,Place p,string order=""){
             var card=UI.Panel(parent,"Place "+p.id,UI.Surface,28);UI.Height(card.transform,242);var hit=card.gameObject.AddComponent<Button>();card.raycastTarget=true;hit.targetGraphic=card;hit.onClick.AddListener(()=>Details(p));
-            var col=UI.CategoryColor(p.category);PlacePhoto.Create(card.transform,p,16,16,300,210);
-            UI.At(UI.Label(card.transform,order+p.name,34,UI.White,TextAnchor.UpperLeft,true).rectTransform,340,25,550,88);
-            UI.At(UI.Label(card.transform,(Distance(p)=="0 m"?"搜尋中心":Distance(p))+"  ·  "+Price(p),26,col).rectTransform,340,120,610,44);
-            UI.At(UI.Label(card.transform,string.Join("  /  ",p.tags),23,UI.Muted).rectTransform,340,178,610,40);
-            bool saved=Store.Favourites.Contains(p.id);var save=UI.Button(card.transform,"",UI.Card,UI.White,()=>Mutate(()=>Store.ToggleFavourite(p.id),Render));UI.At((RectTransform)save.transform,906,24,78,78);UI.Icon(save.transform,"bookmark",saved?UI.Pink:UI.Muted,20,20,38);
+            PlacePhoto.Create(card.transform,p,16,16,300,210);
+            var title=UI.Label(card.transform,order+p.name,35,UI.White,TextAnchor.MiddleLeft,true);
+            title.resizeTextForBestFit=true;title.resizeTextMinSize=26;title.resizeTextMaxSize=35;
+            UI.At(title.rectTransform,340,9,552,94);
+            var distance=Distance(p);
+            var metric=UI.Label(card.transform,distance=="0 m"?"搜尋中心":distance,30,UI.DistanceText,TextAnchor.MiddleLeft,true);
+            UI.At(metric.rectTransform,340,103,228,51);
+            var ruleX=340+Mathf.Min(220,Mathf.Ceil(metric.preferredWidth))+24;
+            UI.At(UI.Panel(card.transform,"Divider",UI.Muted,2).rectTransform,ruleX,116,3,28);
+            var fee=UI.Label(card.transform,Price(p),30,UI.FeeText,TextAnchor.MiddleLeft,true);
+            UI.At(fee.rectTransform,ruleX+25,103,944-ruleX,51);
+            UI.At(UI.Label(card.transform,string.Join("   /   ",p.tags),27,UI.Muted,TextAnchor.MiddleLeft).rectTransform,340,164,638,52);
+            bool saved=Store.Favourites.Contains(p.id);var save=UI.Button(card.transform,"",UI.Card,UI.White,()=>Mutate(()=>Store.ToggleFavourite(p.id),Render));UI.At((RectTransform)save.transform,906,24,78,78);UI.Icon(save.transform,"bookmark",saved?UI.Lime:UI.Muted,20,20,38);
         }
         string Distance(Place p){double d=Geo.DistanceKm(Filter.latitude,Filter.longitude,p.latitude,p.longitude);return d<1?Math.Round(d*1000)+" m":d.ToString("0.0")+" km";}
         static string Price(Place p){return p.price<0?"費用待確認":p.price==0?"免費入場":"NT$ "+p.price+" 起";}
@@ -94,7 +102,7 @@ namespace FunCourt {
             var shade=UI.Rect("Shade",frame.transform).gameObject.AddComponent<HorizontalFade>();shade.color=new Color(.005f,.015f,.05f,.74f);UI.Fill(shade.rectTransform);shade.raycastTarget=false;
             var tag=UI.Panel(frame.transform,"Draw State",UI.Lime,34);UI.At(tag.rectTransform,44,44,248,68);
             UI.Fill(UI.Label(tag.transform,ready?verdict.category+"   /   "+Distance(verdict):"隨 機 裁 決",26,UI.Bg,TextAnchor.MiddleCenter,true).rectTransform,7,0,7,0);
-            var strip=UI.Panel(frame.transform,"Caption",new Color(.01f,.045f,.08f,.89f),28);UI.At(strip.rectTransform,32,stage.GetComponent<LayoutElement>().preferredHeight-214,944,180);
+            var strip=UI.Panel(frame.transform,"Caption",UI.Surface,28);UI.At(strip.rectTransform,32,stage.GetComponent<LayoutElement>().preferredHeight-214,944,180);
             var title=UI.Label(strip.transform,ready?verdict.name:"下一站，交給運氣。",49,UI.White,TextAnchor.MiddleLeft,true);
             title.resizeTextForBestFit=true;title.resizeTextMinSize=32;title.resizeTextMaxSize=49;
             UI.At(title.rectTransform,32,14,870,80);
@@ -157,7 +165,7 @@ namespace FunCourt {
         void BanModal(){
             var c=Modal("不喜歡清單");
             var items=Places.Where(p=>Store.Banned.Contains(p.id)).ToList();
-            var info=UI.Item(c,104);UI.Icon(info,"ban",UI.Pink,2,15,72);
+            var info=UI.Item(c,104);UI.Icon(info,"ban",UI.Attention,2,15,72);
             UI.At(UI.Label(info,"已排除 "+items.Count+" 個地點",38,UI.White,TextAnchor.MiddleLeft,true).rectTransform,102,0,870,100);
             if(items.Count==0)Empty(c,"這裡還沒有地點","在地點頁按「不喜歡這裡」即可排除。");
             foreach(var p in items){
@@ -166,7 +174,7 @@ namespace FunCourt {
                 var title=UI.Label(item.transform,p.name,30,UI.White,TextAnchor.MiddleLeft,true);
                 UI.At(title.rectTransform,246,16,490,96);
                 UI.At(UI.Label(item.transform,p.category+"   /   "+Distance(p),25,UI.Muted,TextAnchor.MiddleLeft).rectTransform,246,118,484,53);
-                var b=UI.Button(item.transform,"恢復候選",UI.Pink,UI.Bg,()=>Mutate(()=>Store.Unban(p.id),()=>{Render();BanModal();}),27);
+                var b=UI.Button(item.transform,"恢復候選",UI.Attention,UI.Bg,()=>Mutate(()=>Store.Unban(p.id),()=>{Render();BanModal();}),27);
                 UI.At((RectTransform)b.transform,748,55,232,88);b.GetComponent<RoundedPanel>().radius=45;
             }
         }
@@ -208,7 +216,8 @@ namespace FunCourt {
             var head=UI.Panel(c,"Profile",UI.Card,32);UI.Height(head.transform,342);
             head.gameObject.AddComponent<Mask>().showMaskGraphic=true;
             var image=UI.Rect("Night",head.transform).gameObject.AddComponent<RawImage>();image.texture=Resources.Load<Texture2D>("CityHero");image.raycastTarget=false;UI.Fill(image.rectTransform);image.uvRect=new Rect(.03f,.29f,.96f,.5f);
-            var fade=UI.Rect("Cover",head.transform).gameObject.AddComponent<HorizontalFade>();UI.Fill(fade.rectTransform);fade.color=UI.Bg;fade.raycastTarget=false;
+            var shade=UI.Panel(head.transform,"Profile contrast",UI.Bg,0);UI.At(shade.rectTransform,0,0,342,342);
+            var fade=UI.Rect("Cover",head.transform).gameObject.AddComponent<HorizontalFade>();UI.At(fade.rectTransform,342,0,520,342);fade.color=UI.Bg;fade.raycastTarget=false;
             UI.At(UI.Label(head.transform,profile,54,UI.White,TextAnchor.MiddleLeft,true).rectTransform,42,82,660,88);
             UI.At(UI.Label(head.transform,"儲存在這部手機",29,UI.Muted).rectTransform,44,188,670,58);
             var counts=UI.Item(c,162);
@@ -218,7 +227,7 @@ namespace FunCourt {
                 UI.At(UI.Label(btn.transform,label,37,UI.White,TextAnchor.MiddleLeft,true).rectTransform,140,0,335,162);
             }
             Stat(0,"bookmark",Store.Favourites.Count(id=>!Store.Banned.Contains(id))+"  收藏",UI.Lime,()=>Go("收藏"));
-            Stat(516,"ban",Store.Banned.Count+"  不喜歡",UI.Pink,BanModal);
+            Stat(516,"ban",Store.Banned.Count+"  不喜歡",UI.Attention,BanModal);
             void Link(string kind,string title,Action action){
                 var btn=UI.Button(UI.Item(c,119),"",UI.Surface,UI.White,action);
                 UI.Fill((RectTransform)btn.transform);
@@ -234,9 +243,9 @@ namespace FunCourt {
         }
         public void CloseModal(){if(modal!=null){modal.gameObject.SetActive(false);Destroy(modal.gameObject);modal=null;}}
         RectTransform Modal(string title){CloseModal();modal=UI.Rect("Modal "+title,safe);UI.Fill(modal);var bg=UI.Panel(modal,"Backdrop",UI.Bg,0);UI.Fill(bg.rectTransform);bg.raycastTarget=true;UI.At(UI.Label(modal,title,47,UI.White,TextAnchor.MiddleLeft,true).rectTransform,40,30,860,85);var x=UI.Button(modal,"",UI.Surface,UI.White,CloseModal);UI.At((RectTransform)x.transform,934,35,100,85);UI.Icon(x.transform,"close",UI.White,29,22,42);return UI.Scroll(modal,140,30);}
-        void ConfirmBan(Place p){var c=Modal("不喜歡這裡");var frame=UI.Item(c,406);PlacePhoto.Create(frame,p,0,0,1008,406,32);Heading(c,"不再抽到這裡？",p.name);Paragraph(c,"只對你隱藏。隨時可到「我的」恢復候選。",106);ActionItem(c,"確認不喜歡",()=>Mutate(()=>Store.Ban(p.id),()=>{CloseModal();Render();Toast("已排除「"+p.name+"」，候選清單已更新。");}),UI.Pink);ActionItem(c,"再想一下",()=>Details(p),UI.Card);}
+        void ConfirmBan(Place p){var c=Modal("不喜歡這裡");var frame=UI.Item(c,406);PlacePhoto.Create(frame,p,0,0,1008,406,32);Heading(c,"不再抽到這裡？",p.name);Paragraph(c,"只對你隱藏。隨時可到「我的」恢復候選。",106);ActionItem(c,"確認不喜歡",()=>Mutate(()=>Store.Ban(p.id),()=>{CloseModal();Render();Toast("已排除「"+p.name+"」，候選清單已更新。");}),UI.Attention);ActionItem(c,"再想一下",()=>Details(p),UI.Card);}
         void AreaModal(){var c=Modal("從哪裡找樂子");Paragraph(c,"選擇 GPS 定位，或直接探索指定區域。",85);ActionItem(c,Location.Busy?"定位中…":"使用目前 GPS 位置",()=>{if(Location.Busy){Toast("正在定位…");return;}Toast("正在定位…");Location.Locate(message=>{if(c==null || !c.gameObject.activeInHierarchy)return;if(Location.HasFix){Filter.latitude=Location.Latitude;Filter.longitude=Location.Longitude;usingGPS=true;area="目前位置";verdict=null;CloseModal();Render();}Toast(message);});},UI.Lime);string[] areas={"嶺東科技大學周邊","逢甲周邊","草悟道周邊","中央公園周邊"};double[] lats={24.13722,24.17951,24.14841,24.1800626},lons={120.60694,120.64632,120.66478,120.6560134};for(int i=0;i<areas.Length;i++){int j=i;ActionItem(c,areas[i],()=>{area=areas[j];Filter.latitude=lats[j];Filter.longitude=lons[j];usingGPS=false;verdict=null;CloseModal();Render();},UI.Card);}Paragraph(c,"指定區域只改變搜尋中心，不代表實際到訪。",100);}
         void ProfileModal(){var c=Modal("本機使用者");Paragraph(c,"每位使用者的不喜歡清單與收藏獨立保存。\n這是同一支手機的清單切換，並非線上帳號。",140);foreach(string name in new[]{"我的清單","朋友清單"}){string n=name;ActionItem(c,(profile==n?"✓  ":"")+n,()=>{profile=n;PlayerPrefs.SetString("activeProfile",n);PlayerPrefs.Save();LoadProfile();verdict=null;CloseModal();Render();},profile==n?UI.Lime:UI.Card);}}
-        void AboutModal(){var c=Modal("關於樂子裁決所");AppBrand.Logo(UI.Item(c,270),84,0,840);Heading(c,"找樂子，不踩雷。","Android MVP  /  0.3.0");Paragraph(c,"臺中策展樣本 "+Places.Length+" 筆，來源為臺中市觀光旅遊局開放資料；非完整商家資料庫。定位用於本機距離計算；道路地圖會向 OpenStreetMap 請求可見區域圖磚，服務端可得知所瀏覽區域及 IP。",210);Paragraph(c,"發布動態會將你選擇的照片／影片與文字上傳至專題 Google Drive，所有 App 使用者皆可查看。未按發布前，媒體只保留為本機草稿。",190);ActionItem(c,"查看資料來源",()=>Application.OpenURL("https://data.gov.tw/dataset/85008"),UI.Card);Paragraph(c,"地點更新日期：2026-10-29\n字體：Noto Sans TC · SIL OFL\n主視覺為概念插畫，並非實際街景。\n道路地圖：© OpenStreetMap contributors。\n地圖導航與官方連結會開啟外部應用程式。",230);}
+        void AboutModal(){var c=Modal("關於樂子裁決所");AppBrand.Logo(UI.Item(c,270),84,0,840);Heading(c,"找樂子，不踩雷。","Android MVP  /  0.3.1");Paragraph(c,"臺中策展樣本 "+Places.Length+" 筆，來源為臺中市觀光旅遊局開放資料；非完整商家資料庫。定位用於本機距離計算；道路地圖會向 OpenStreetMap 請求可見區域圖磚，服務端可得知所瀏覽區域及 IP。",210);Paragraph(c,"發布動態會將你選擇的照片／影片與文字上傳至專題 Google Drive，所有 App 使用者皆可查看。未按發布前，媒體只保留為本機草稿。",190);ActionItem(c,"查看資料來源",()=>Application.OpenURL("https://data.gov.tw/dataset/85008"),UI.Card);Paragraph(c,"地點更新日期：2026-10-29\n字體：Noto Sans TC · SIL OFL\n主視覺為概念插畫，並非實際街景。\n道路地圖：© OpenStreetMap contributors。\n地圖導航與官方連結會開啟外部應用程式。",230);}
     }
 }

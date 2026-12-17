@@ -109,6 +109,10 @@ public static class PreviewRun
         a.StartCoroutine(AppBrand.Intro(a.mainCanvas));
         yield return Record(74);Shot("home");
         yield return Tap(a.exploreList.Find("Map Banner").GetComponent<Button>(),60);Shot("map");
+        var tile=GameObject.Find("Place ltu-chunan");
+        var labels=tile.GetComponentsInChildren<Text>();
+        Check(labels.Any(t=>t.text=="搜尋中心" && t.color==UI.DistanceText && t.fontSize==30),"Location contrast");
+        Check(labels.Any(t=>t.text=="費用待確認" && t.color==UI.FeeText && t.fontSize==30),"Fee contrast");
         yield return Tap(a.discoveryBar.Find("Filters").GetComponent<Button>(),15);
         var modal=GameObject.Find("Modal 篩選");
         yield return Tap(modal.GetComponentsInChildren<Button>().Single(b=>b.GetComponentInChildren<Text>()?.text=="文藝"),14);
@@ -133,6 +137,11 @@ public static class PreviewRun
         yield return Tap(a.navigation.Find("探索").GetComponent<Button>(),40);
         Debug.Log("QA film frames "+frame);
         Time.captureFramerate=0;
+        a.topBar.Find("Camera").GetComponent<Button>().onClick.Invoke();yield return new WaitForSecondsRealtime(.5f);yield return endFrame;Shot("ar");
+        Find("開啟 AR 拍攝").onClick.Invoke();yield return new WaitForSecondsRealtime(.5f);yield return endFrame;Shot("viewfinder");
+        var rec=Find("錄影／停止");
+        Check(!rec.interactable && rec.GetComponentInChildren<Text>().color==UI.White && rec.targetGraphic.color==UI.OnPaper,"Camera unavailable");
+        a.GetComponent<ArVisitController>().End();
     }
 
 

@@ -185,8 +185,8 @@ namespace FunCourt
         void StyleBookmark(Transform tile,Place p)
         {
             bool saved=Store.Favourites.Contains(p.id);
-            Part<LineIcon>(tile,"Bookmark/Symbol").color=saved?White:Ink;
-            Part<RoundedPanel>(tile,"Bookmark").color=saved?Pink:Color.clear;
+            Part<LineIcon>(tile,"Bookmark/Symbol").color=saved?Bg:Ink;
+            Part<RoundedPanel>(tile,"Bookmark").color=saved?Lime:Color.clear;
         }
         public static void SetCardContent(Transform tile,Place p,string distance,string price)
         {

@@ -4,7 +4,9 @@
 
 <img src="Docs/home.png" alt="嶺東周邊探索" width="24%"> <img src="Docs/map.png" alt="道路地圖" width="24%"> <img src="Docs/draw.png" alt="隨機裁決" width="24%"> <img src="Docs/result.png" alt="抽選結果" width="24%">
 
-[播放 36 秒操作展示](Docs/FunCourt.mp4) · Unity 編輯器實錄 · Android 0.3.0
+[播放 36 秒操作展示](Docs/FunCourt.mp4) · Unity 編輯器實錄 · Android 0.3.1
+
+[文字對比檢查](Docs/contrast.md) · 在 Unity 選 **Fun Court → Validate text contrast** 可重跑 26 項配色檢查。
 
 ## 開始體驗
 
@@ -27,7 +29,7 @@
 
 ## 手機版
 
-安裝 Android Build Support、SDK、NDK 與 OpenJDK，切換 Android 平台後選 **Fun Court → Build Android APK**。輸出位於 `Builds/FunCourt-0.3.0.apk`。支援目標為 Android 8 以上 ARM64，圖卡互動需支援 ARCore。
+安裝 Android Build Support、SDK、NDK 與 OpenJDK，切換 Android 平台後選 **Fun Court → Build Android APK**。輸出位於 `Builds/FunCourt-0.3.1.apk`。支援目標為 Android 8 以上 ARM64，圖卡互動需支援 ARCore。
 
 - GPS 可改用指定區域。依直線距離排序，每個合格地點的抽中機率相同。64 筆費用待確認，預算嚴格時可關閉未知費用。
 - 「不喜歡」需本人按兩次確認。個人清單在手機分開保存，恢復前不參與抽選。暫無跨裝置會員同步。

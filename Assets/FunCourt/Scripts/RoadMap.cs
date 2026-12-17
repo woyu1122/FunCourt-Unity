@@ -14,14 +14,15 @@ namespace FunCourt {
         readonly List<Texture2D> textures=new List<Texture2D>();readonly List<GameObject> transient=new List<GameObject>();
         public static Vector2 TileCoordinate(double latitude,double longitude,int z){double n=Math.Pow(2,z);double lat=Math.Max(-85.05112878,Math.Min(85.05112878,latitude))*Math.PI/180;return new Vector2((float)((longitude+180)/360*n),(float)((1-Math.Log(Math.Tan(lat)+1/Math.Cos(lat))/Math.PI)/2*n));}
         public void Init(double lat,double lon,List<Place> list,Action<Place> onSelect){homeLat=lat;homeLon=lon;places=list;select=onSelect;var p=TileCoordinate(lat,lon,zoom);centreX=p.x;centreY=p.y;gameObject.AddComponent<RectMask2D>();GetComponent<RoundedPanel>().raycastTarget=true;tiles=UI.Rect("Road Tiles",transform);UI.Fill(tiles);pins=UI.Rect("Place Pins",transform);UI.Fill(pins);
-            var credit=UI.Button(transform,"© OpenStreetMap contributors",new Color(1,1,1,.94f),UI.Bg,()=>Application.OpenURL("https://www.openstreetmap.org/copyright"),20);UI.At((RectTransform)credit.transform,400,Height-52,590,44);
-            var plus=UI.Button(transform,"+",Color.white,new Color(.35f,.37f,.63f),()=>ChangeZoom(1),48);UI.At((RectTransform)plus.transform,900,22,86,88);var minus=UI.Button(transform,"−",Color.white,new Color(.35f,.37f,.63f),()=>ChangeZoom(-1),48);UI.At((RectTransform)minus.transform,900,120,86,88);var reset=UI.Button(transform,"",Color.white,new Color(.35f,.37f,.63f),Recenter);UI.At((RectTransform)reset.transform,900,218,86,88);UI.Icon(reset.transform,"aim",UI.Hex("4655AA"),20,20,46);
-            notice=UI.Label(transform,"正在載入道路…",24,UI.Bg,TextAnchor.MiddleCenter);UI.At(notice.rectTransform,20,16,850,65);Draw();
+            var credit=UI.Button(transform,"© OpenStreetMap contributors",UI.SearchPaper,UI.Bg,()=>Application.OpenURL("https://www.openstreetmap.org/copyright"),20);UI.At((RectTransform)credit.transform,400,Height-52,590,44);
+            var plus=UI.Button(transform,"+",Color.white,UI.OnPaper,()=>ChangeZoom(1),48);UI.At((RectTransform)plus.transform,900,22,86,88);var minus=UI.Button(transform,"−",Color.white,UI.OnPaper,()=>ChangeZoom(-1),48);UI.At((RectTransform)minus.transform,900,120,86,88);var reset=UI.Button(transform,"",Color.white,UI.OnPaper,Recenter);UI.At((RectTransform)reset.transform,900,218,86,88);UI.Icon(reset.transform,"aim",UI.Hex("4655AA"),20,20,46);
+            var noticeBox=UI.Panel(transform,"Map status",UI.Surface,28);UI.At(noticeBox.rectTransform,20,16,665,70);
+            notice=UI.Label(noticeBox.transform,"正在載入道路…",27,UI.White,TextAnchor.MiddleCenter);UI.Fill(notice.rectTransform,12,0,12,0);Draw();
         }
         void Recenter(){var p=TileCoordinate(homeLat,homeLon,zoom);centreX=p.x;centreY=p.y;Draw();}
         void ChangeZoom(int amount){int next=Mathf.Clamp(zoom+amount,11,18);if(next==zoom)return;double scale=Math.Pow(2,next-zoom);centreX*=scale;centreY*=scale;zoom=next;Draw();}
         void Clear(){StopAllCoroutines();if(request!=null){request.Abort();request.Dispose();request=null;}foreach(var g in transient)if(g!=null)Destroy(g);transient.Clear();foreach(var tex in textures)if(tex!=null)Destroy(tex);textures.Clear();}
-        void Draw(){Clear();tiles.anchoredPosition=pins.anchoredPosition=Vector2.zero;notice.text="正在載入道路…";var queue=new List<Tuple<int,int,RawImage>>();int count=1<<zoom;int left=(int)Math.Floor(centreX-Width/2/Tile),right=(int)Math.Floor(centreX+Width/2/Tile),top=(int)Math.Floor(centreY-Height/2/Tile),bottom=(int)Math.Floor(centreY+Height/2/Tile);
+        void Draw(){Clear();tiles.anchoredPosition=pins.anchoredPosition=Vector2.zero;notice.transform.parent.gameObject.SetActive(true);notice.text="正在載入道路…";var queue=new List<Tuple<int,int,RawImage>>();int count=1<<zoom;int left=(int)Math.Floor(centreX-Width/2/Tile),right=(int)Math.Floor(centreX+Width/2/Tile),top=(int)Math.Floor(centreY-Height/2/Tile),bottom=(int)Math.Floor(centreY+Height/2/Tile);
             for(int y=top;y<=bottom;y++)for(int x=left;x<=right;x++){if(y<0||y>=count)continue;var r=UI.Rect("Tile",tiles);UI.At(r,(float)((x-centreX)*Tile+Width/2),(float)((y-centreY)*Tile+Height/2),Tile+.5f,Tile+.5f);var image=r.gameObject.AddComponent<RawImage>();image.color=new Color(.85f,.88f,.89f);image.raycastTarget=false;transient.Add(r.gameObject);queue.Add(Tuple.Create((x%count+count)%count,y,image));}
             var centre=UI.Rect("Search Centre",pins);UI.At(centre,(float)((TileCoordinate(homeLat,homeLon,zoom).x-centreX)*Tile+Width/2 )-30,(float)((TileCoordinate(homeLat,homeLon,zoom).y-centreY)*Tile+Height/2)-30,60,60);var glow=UI.Panel(centre,"Range",new Color(.14f,.42f,1,.22f),110);UI.At(glow.rectTransform,-58,-58,176,176);
             var dot=centre.gameObject.AddComponent<RoundedPanel>();dot.radius=30;dot.color=Color.white;dot.raycastTarget=false;transient.Add(centre.gameObject);
@@ -42,7 +43,7 @@ namespace FunCourt {
                     UI.Fill(UI.Label(n.transform,number.ToString("00"),20,UI.White,TextAnchor.MiddleCenter,true).rectTransform);
                     if(pos.y>162&&pos.x>140&&pos.x<774 && groups.Count<9 && !positions.Exists(q=>q.y<pos.y && q.y>pos.y-188 && Mathf.Abs(q.x-pos.x)<191)){
                         var width=Mathf.Clamp(p.name.Length*24+34,116,316);
-                        var chip=UI.Panel(b.transform,"Place name",new Color(.01f,.05f,.1f,.95f),20);
+                        var chip=UI.Panel(b.transform,"Place name",UI.Surface,20);
                         UI.At(chip.rectTransform,48-width*.5f,-55,width,49);
                         var lbl=UI.Label(chip.transform,p.name,24,UI.White,TextAnchor.MiddleCenter,true);
                         lbl.resizeTextForBestFit=true;lbl.resizeTextMinSize=17;lbl.resizeTextMaxSize=24;UI.Fill(lbl.rectTransform,4,0,4,0);
@@ -53,14 +54,14 @@ namespace FunCourt {
             StartCoroutine(Load(queue));
         }
         IEnumerator Load(List<Tuple<int,int,RawImage>> queue){string cache=Path.Combine(Application.temporaryCachePath,"osm-tiles");Directory.CreateDirectory(cache);bool failed=false;foreach(var item in queue){string file=Path.Combine(cache,zoom+"_"+item.Item1+"_"+item.Item2+".png");byte[] bytes=null;if(File.Exists(file)&&DateTime.UtcNow-File.GetLastWriteTimeUtc(file)<TimeSpan.FromDays(7)){try{bytes=File.ReadAllBytes(file);}catch(IOException){}}
-                if(bytes==null){request=UnityWebRequest.Get("https://tile.openstreetmap.org/"+zoom+"/"+item.Item1+"/"+item.Item2+".png");request.SetRequestHeader("User-Agent","FunCourtUniversityMVP/0.3.0 (Unity Android; tw.funcourt.explore)");request.timeout=7;yield return request.SendWebRequest();if(request.result==UnityWebRequest.Result.Success){bytes=request.downloadHandler.data;try{File.WriteAllBytes(file,bytes);}catch(IOException){}}else{
+                if(bytes==null){request=UnityWebRequest.Get("https://tile.openstreetmap.org/"+zoom+"/"+item.Item1+"/"+item.Item2+".png");request.SetRequestHeader("User-Agent","FunCourtUniversityMVP/0.3.1 (Unity Android; tw.funcourt.explore)");request.timeout=7;yield return request.SendWebRequest();if(request.result==UnityWebRequest.Result.Success){bytes=request.downloadHandler.data;try{File.WriteAllBytes(file,bytes);}catch(IOException){}}else{
                         failed=true;
                         if(request.responseCode==429||request.responseCode==403||request.result==UnityWebRequest.Result.ConnectionError){
                             request.Dispose();request=null;notice.text="道路暫時無法載入，請稍後重試。";yield break;
                         }
                     }request.Dispose();request=null;}
                 if(bytes!=null&&item.Item3!=null){var tex=new Texture2D(2,2,TextureFormat.RGB24,false);if(ImageConversion.LoadImage(tex,bytes,true)){tex.wrapMode=TextureWrapMode.Clamp;item.Item3.texture=tex;item.Item3.color=Color.white;textures.Add(tex);}else{Destroy(tex);failed=true;}}}
-            notice.text=failed?"部分道路未載入，請確認網路。":"";
+            notice.text=failed?"部分道路未載入，請確認網路。":"";notice.transform.parent.gameObject.SetActive(failed);
         }
         public void OnBeginDrag(PointerEventData e){drag=Vector2.zero;dragging=true;}
         public void OnDrag(PointerEventData e){float scale=GetComponentInParent<Canvas>().scaleFactor;drag+=e.delta/scale;tiles.anchoredPosition=pins.anchoredPosition=drag;}

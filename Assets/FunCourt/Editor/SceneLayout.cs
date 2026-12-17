@@ -16,7 +16,7 @@ namespace FunCourt.Editor
     {
         const string Path="Assets/FunCourt/Scenes/Main.unity";
         const string DirectoryName="Assets/FunCourt/Prefabs";
-        static readonly Color ink=Hex("102239"),slate=Hex("556779");
+        static readonly Color ink=TitleInk,slate=OnPaper;
         static RectTransform Box(Transform p,string name,Color color,float radius,float x,float y,float w,float h){
             var r=Panel(p,name,color,radius).rectTransform;At(r,x,y,w,h);return r;
         }
@@ -38,20 +38,20 @@ namespace FunCourt.Editor
             return go.GetComponent<RectTransform>();
         }
         static RectTransform CardTemplate(){
-            var r=Tap(null,"Place Card",Hex("F4F7FC"),29,0,0,492,404);
+            var r=Tap(null,"Place Card",Paper,29,0,0,492,404);
             var frame=Box(r,"Frame",Card,29,0,0,492,208);
             frame.gameObject.AddComponent<Mask>().showMaskGraphic=false;
             var photo=Rect("Picture",frame).gameObject.AddComponent<RawImage>();Fill(photo.rectTransform);photo.raycastTarget=false;
-            Box(frame,"Join",Hex("F4F7FC"),0,0,208,492,1);
-            var d=Box(frame,"Distance",new Color(.01f,.04f,.08f,.85f),27,14,143,176,52);
-            Symbol(d,"pin",Lime,13,10,31);Center(d,"Value","491 m",24,White,38,0,130,51,true);
+            Box(frame,"Join",Paper,0,0,208,492,1);
+            var d=Box(frame,"Distance",Surface,27,14,140,183,56);
+            Symbol(d,"pin",DistanceText,13,12,31);Center(d,"Value","491 m",26,DistanceText,38,0,137,55,true);
             var title=Copy(r,"Title","地點",33,ink,21,213,454,66,true);
             title.resizeTextForBestFit=true;title.resizeTextMinSize=23;title.resizeTextMaxSize=33;title.horizontalOverflow=HorizontalWrapMode.Wrap;
             var cat=Box(r,"Category",Hex("FFE4EE"),14,20,282,95,46);
             Center(cat,"Value","文藝",23,ink,1,0,93,46,true);
-            var tags=Copy(r,"Tags","臺中",23,slate,131,282,340,46);
-            tags.resizeTextForBestFit=true;tags.resizeTextMinSize=18;tags.resizeTextMaxSize=23;
-            Copy(r,"Price","費用待確認",24,slate,22,333,345,54);
+            var tags=Copy(r,"Tags","臺中",25,slate,131,282,340,46);
+            tags.resizeTextForBestFit=true;tags.resizeTextMinSize=21;tags.resizeTextMaxSize=25;
+            Copy(r,"Price","費用待確認",26,slate,22,333,345,54,true);
             var save=Tap(r,"Bookmark",Color.clear,29,400,317,82,80);Symbol(save,"bookmark",ink,21,20,40);
             return StorePrefab(r,"PlaceCard");
         }
@@ -119,8 +119,8 @@ namespace FunCourt.Editor
             var search=a.discoveryBar=Rect("Search and Categories",safe);At(search,0,149,1080,205);
             var box=a.searchBox=Input(search,"搜尋地點、活動、標籤",_=>{});
             box.name="Search";At((RectTransform)box.transform,36,4,890,89);
-            var panel=box.GetComponent<RoundedPanel>();panel.radius=35;panel.color=Hex("F0F4FB");
-            box.textComponent.color=ink;box.placeholder.color=slate;box.caretColor=ink;box.characterLimit=42;
+            var panel=box.GetComponent<RoundedPanel>();panel.radius=35;panel.color=SearchPaper;
+            box.textComponent.color=ink;box.placeholder.color=slate;((Text)box.placeholder).fontSize=32;box.caretColor=ink;box.characterLimit=42;
             box.textComponent.supportRichText=false;box.textComponent.rectTransform.offsetMax=new Vector2(-90,0);
             box.GetComponentInChildren<LineIcon>().color=ink;
             var clear=Tap(search,"Clear",Color.clear,36,838,4,86,89);Symbol(clear,"close",slate,21,22,44);clear.gameObject.SetActive(false);

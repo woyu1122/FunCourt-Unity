@@ -15,10 +15,50 @@ namespace FunCourt.Editor
             if (!valid) throw new Exception("Fun Court: " + message);
         }
 
+        static double Luminance(Color value)
+        {
+            double Channel(double c) => c <= 0.04045 ? c / 12.92 : Math.Pow((c+0.055)/1.055,2.4);
+            return .2126*Channel(value.r)+.7152*Channel(value.g)+.0722*Channel(value.b);
+        }
+        static double Ratio(Color text,Color background)
+        {
+            double a=Luminance(text),b=Luminance(background);
+            return (Math.Max(a,b)+.05)/(Math.Min(a,b)+.05);
+        }
+        [MenuItem("Fun Court/Validate text contrast")]
+        public static void Contrast()
+        {
+            int cases=0;double lowest=21;
+            void Pair(string role,Color text,Color background)
+            {
+                double ratio=Ratio(text,background);
+                Require(ratio>=4.5,role+" 對比度低於 4.5");
+                cases++;lowest=Math.Min(lowest,ratio);
+                Debug.Log($"CONTRAST {role} #{ColorUtility.ToHtmlStringRGB(text)} #{ColorUtility.ToHtmlStringRGB(background)} {ratio:F2}");
+            }
+            Pair("distance",UI.DistanceText,UI.Surface);Pair("fee",UI.FeeText,UI.Surface);
+            Pair("tags",UI.Muted,UI.Surface);Pair("record",UI.Bg,UI.Attention);
+            Pair("delete",UI.FeeText,UI.Card);Pair("camera_unavailable",UI.White,UI.OnPaper);
+            Pair("search_hint",UI.OnPaper,UI.SearchPaper);Pair("card_fee",UI.OnPaper,UI.Paper);
+            Pair("card_title",UI.TitleInk,UI.Paper);Pair("caption",UI.Muted,UI.Card);
+            Pair("primary",UI.Bg,UI.Lime);Pair("secondary",UI.White,UI.Card);
+            Pair("main_text",UI.White,UI.Bg);Pair("map_label",UI.White,UI.Surface);
+            Pair("map_link",UI.Lime,UI.Card);Pair("notice",UI.White,UI.Line);
+            Pair("details",UI.Muted,UI.Bg);Pair("search",UI.TitleInk,UI.SearchPaper);
+            Pair("attribution",UI.Bg,UI.SearchPaper);Pair("location",UI.White,UI.Hex("071728"));
+            foreach(var category in FunCourtApp.Categories)
+                Pair("chip_"+category,UI.TitleInk,Color.Lerp(UI.CategoryColor(category),Color.white,.74f));
+            Debug.Log($"CONTRAST_PASS pairs={cases} minimum={lowest:F2}");
+        }
+        public static void RebuildAndExport(){
+            SceneLayout.Rebuild();
+            ValidateAndExport();
+        }
         [MenuItem("Fun Court/Validate assembled project")]
         public static void Validate()
         {
             const string path = "Assets/FunCourt/Scenes/Main.unity";
+            Contrast();
             var scene = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path);
             bool opened = !scene.isLoaded;
             if (opened) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
@@ -32,6 +72,11 @@ namespace FunCourt.Editor
                 var app=roots.SelectMany(g=>g.GetComponentsInChildren<FunCourtApp>(true)).Single();
                 Require(app.mainCanvas && app.home && app.exploreList && app.cardPrefab && app.navigation && app.discoveryBar && app.topBar && app.searchBox,"首頁引用不完整");
                 Require(app.navigation.Find("裁決")!=null && app.exploreList.Find("Map Banner")!=null,"首頁 Prefab 遺失");
+                Require(app.searchBox.placeholder.color==UI.OnPaper && app.searchBox.targetGraphic.color==UI.SearchPaper,"搜尋顏色不同步");
+                var price=app.cardPrefab.Find("Price").GetComponent<UnityEngine.UI.Text>();
+                Require(price.color==UI.OnPaper && price.fontSize>=26,"費用樣式不同步");
+                var badge=app.cardPrefab.Find("Frame/Distance");
+                Require(badge.GetComponent<RoundedPanel>().color==UI.Surface && badge.Find("Value").GetComponent<UnityEngine.UI.Text>().color==UI.DistanceText,"距離樣式不同步");
                 var list = JsonUtility.FromJson<PlaceList>(Resources.Load<TextAsset>("places").text).places;
                 Require(list.Length==67 && list.Select(p=>p.id).Distinct().Count()==67,"67 筆地點或 ID 不完整");
                 foreach(var p in list)
