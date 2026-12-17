@@ -22,6 +22,21 @@
 
 [文字對比檢查](Docs/contrast.md) · 在 Unity 選 **Fun Court → Validate text contrast** 可重跑 28 項配色檢查。
 
+## 六人套件下載
+
+[依姓名找檔案](UnityPackages)　·　[下載全部六份 ZIP](https://github.com/woyu1122/FunCourt-Unity/releases/download/v0.3.2/FunCourt-UnityPackages-v0.3.2.zip)　·　[GitHub Releases](https://github.com/woyu1122/FunCourt-Unity/releases/tag/v0.3.2)
+
+| 編號 | 姓名 | 模組 | 下載 |
+| --- | --- | --- | --- |
+| 01 | 王淯任 | 地點篩選與抽選 | [Unity 套件](https://github.com/woyu1122/FunCourt-Unity/raw/refs/heads/main/UnityPackages/01_%E7%8E%8B%E6%B7%AF%E4%BB%BB_%E5%9C%B0%E9%BB%9E%E7%AF%A9%E9%81%B8%E8%88%87%E6%8A%BD%E9%81%B8.unitypackage) |
+| 02 | 陳彥佐 | 品牌美術與介面 | [Unity 套件](https://github.com/woyu1122/FunCourt-Unity/raw/refs/heads/main/UnityPackages/02_%E9%99%B3%E5%BD%A5%E4%BD%90_%E5%93%81%E7%89%8C%E7%BE%8E%E8%A1%93%E8%88%87%E4%BB%8B%E9%9D%A2.unitypackage) |
+| 03 | 林宜葶 | GPS地圖與照片 | [Unity 套件](https://github.com/woyu1122/FunCourt-Unity/raw/refs/heads/main/UnityPackages/03_%E6%9E%97%E5%AE%9C%E8%91%B6_GPS%E5%9C%B0%E5%9C%96%E8%88%87%E7%85%A7%E7%89%87.unitypackage) |
+| 04 | 劉宇皓 | 拍攝與地點動態 | [Unity 套件](https://github.com/woyu1122/FunCourt-Unity/raw/refs/heads/main/UnityPackages/04_%E5%8A%89%E5%AE%87%E7%9A%93_%E6%8B%8D%E6%94%9D%E8%88%87%E5%9C%B0%E9%BB%9E%E5%8B%95%E6%85%8B.unitypackage) |
+| 05 | 宋皓宇 | AR圖卡與徽章 | [Unity 套件](https://github.com/woyu1122/FunCourt-Unity/raw/refs/heads/main/UnityPackages/05_%E5%AE%8B%E7%9A%93%E5%AE%87_AR%E5%9C%96%E5%8D%A1%E8%88%87%E5%BE%BD%E7%AB%A0.unitypackage) |
+| 06 | 組長 邱泓霖 | 主場景整合 | [Unity 套件](https://github.com/woyu1122/FunCourt-Unity/raw/refs/heads/main/UnityPackages/06_%E7%B5%84%E9%95%B7_%E9%82%B1%E6%B3%93%E9%9C%96_%E4%B8%BB%E5%A0%B4%E6%99%AF%E6%95%B4%E5%90%88.unitypackage) |
+
+完整專案已包含六個模組。個人繳交可直接下載自己姓名的 .unitypackage 檔案，無須解壓縮。
+
 ## 專案結構
 
 | 內容 | Unity 資產 |
@@ -33,7 +48,7 @@
 | 05　AR 到訪 | [圖卡追蹤](Assets/FunCourt/Scripts/ArVisitController.cs) · [3D 徽章](Assets/FunCourt/Scripts/VisitModel.cs) · [列印圖卡，寬 18 公分](Docs/AR-Target.pdf) |
 | 06　主場景與整合 | [首頁與導覽列 Prefabs](Assets/FunCourt/Prefabs) · [操作流程](Assets/FunCourt/Scripts/ExploreView.cs) |
 
-完整專案已含六個模組。個別匯出可選 **Fun Court → Export**。重新組裝後，選 **Fun Court → Validate assembled project** 檢查場景、圖卡及地點資料。
+個別匯出可選 **Fun Court → Export**。重新組裝後，選 **Fun Court → Validate assembled project** 檢查場景、圖卡及地點資料。
 
 ## 手機版
 
