@@ -1,0 +1,471 @@
+[
+  {
+    "id": "ltu-chunan",
+    "name": "嶺東科技大學・春安校區",
+    "photoUrl": "https://online.fliphtml5.com/ffvnt/mhlb/files/shot.jpg?v=1",
+    "photoSource": "https://ltu-history.video.ltu.edu.tw/p/page13",
+    "photoCredit": "嶺東科技大學數位校史館・春安校區相簿（教學專題引用）"
+  },
+  {
+    "id": "taichung-1",
+    "name": "Top City臺中大遠百",
+    "photoUrl": "https://taichung.travel/content/images/attractions/537/480x360_Filedata635173618561220703.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/1",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-1074",
+    "name": "黎明新村",
+    "photoUrl": "https://taichung.travel/content/images/attractions/18045/480x360_Filedata635871086759183127.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/1074",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-1081",
+    "name": "阿薩斯雕像",
+    "photoUrl": "https://taichung.travel/content/images/attractions/20205/480x360_Filedata636052339983054090.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/1081",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-1104",
+    "name": "柳川水岸景觀步道",
+    "photoUrl": "https://taichung.travel/content/images/attractions/50428/480x360_image637715484043255628.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/1104",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-1139",
+    "name": "審計新村",
+    "photoUrl": "https://taichung.travel/content/images/attractions/63099/1024x768_attractions-image-dezfvpxs0kgzybgoxdhmca.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/1139",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-120",
+    "name": "湖水岸藝術街坊",
+    "photoUrl": "https://taichung.travel/content/images/attractions/50418/480x360_image637715354324487430.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/120",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-136",
+    "name": "豐樂雕塑公園",
+    "photoUrl": "https://taichung.travel/content/images/attractions/2655/480x360_Filedata635183138752903750.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/136",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-1393",
+    "name": "臺中市立圖書館溪西分館",
+    "photoUrl": "https://taichung.travel/content/images/attractions/26679/480x360_image636673577087973331.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/1393",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-1406",
+    "name": "筏子溪門戶迎賓水岸廊道",
+    "photoUrl": "https://taichung.travel/content/images/attractions/28040/480x360_image636784970262880005.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/1406",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-1414",
+    "name": "林之助紀念館",
+    "photoUrl": "https://taichung.travel/content/images/attractions/31953/480x360_image637094332165925066.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/1414",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-1415",
+    "name": "中國醫藥大學立夫中醫藥博物館",
+    "photoUrl": "https://taichung.travel/content/images/attractions/31999/480x360_image637096659852158200.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/1415",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-1418",
+    "name": "臺中監獄矯正教育館",
+    "photoUrl": "https://taichung.travel/content/images/attractions/63138/480x360_attractions-image-09mjptsps0atpdhpscckwg.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/1418",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-143",
+    "name": "國立台灣美術館",
+    "photoUrl": "https://taichung.travel/content/images/attractions/61386/480x360_attractions-image-jdspu3o61uoafarx87xjva.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/143",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-144",
+    "name": "張家祖廟",
+    "photoUrl": "https://taichung.travel/content/images/attractions/551/480x360_Filedata635173622650439453.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/144",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-1448",
+    "name": "幻覺博物館",
+    "photoUrl": "https://taichung.travel/content/images/attractions/36119/480x360_image637310988235481157.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/1448",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-1453",
+    "name": "臺中清真寺",
+    "photoUrl": "https://taichung.travel/content/images/attractions/59017/480x360_attractions-image-mw7stjetmeqccm6z9podka.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/1453",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-1458",
+    "name": "中央公園",
+    "photoUrl": "https://taichung.travel/content/images/attractions/63115/480x360_attractions-image-afedt9qnpki3gesi_jncba.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/1458",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-149",
+    "name": "臺中市洲際棒球場",
+    "photoUrl": "https://taichung.travel/content/images/attractions/12528/1024x768_Filedata635548438546303296.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/149",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-1502",
+    "name": "臺灣府儒考棚",
+    "photoUrl": "https://taichung.travel/content/images/attractions/50304/480x360_image637707493615793894.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/1502",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-156",
+    "name": "天津成衣街",
+    "photoUrl": "https://taichung.travel/content/images/attractions/497/480x360_Filedata635173599719111328.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/156",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-158",
+    "name": "國立自然科學博物館之植物園",
+    "photoUrl": "https://taichung.travel/content/images/attractions/50381/480x360_image637711233646387163.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/158",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-163",
+    "name": "新光三越百貨_台中中港店",
+    "photoUrl": "https://taichung.travel/content/images/attractions/549/480x360_Filedata635173621353583984.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/163",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-164",
+    "name": "萬和宮",
+    "photoUrl": "https://taichung.travel/content/images/attractions/55451/480x360_attractions-image-g_ja3p27iuqvt7p1q7ljdw.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/164",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-1641",
+    "name": "元保宮",
+    "photoUrl": "https://taichung.travel/content/images/attractions/56978/480x360_attractions-image-ldlgq4n8rky5wr_2e45faq.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/1641",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-1736",
+    "name": "臺中市立圖書館李科永紀念圖書分館",
+    "photoUrl": "https://taichung.travel/content/images/attractions/58973/480x360_attractions-image-uk9u6bxbpumlebhvsejncw.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/1736",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-1741",
+    "name": "第五市場",
+    "photoUrl": "https://taichung.travel/content/images/attractions/59139/480x360_attractions-image-hnub3y93fkmd9ejbkx7aza.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/1741",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-1817",
+    "name": "水湳市場",
+    "photoUrl": "https://taichung.travel/content/images/attractions/60359/480x360_attractions-image-hjdf67lazewnfcorc2wkra.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/1817",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-1834",
+    "name": "楓樹誠實商店",
+    "photoUrl": "https://taichung.travel/content/images/attractions/61178/480x360_attractions-image-8le_h-bqlei-p1i4mehmew.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/1834",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-1840",
+    "name": "誠品生活480",
+    "photoUrl": "https://taichung.travel/content/images/attractions/61701/480x360_attractions-image-e3kx1fplueiagbfdr8e3za.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/1840",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-1843",
+    "name": "郵政博物館臺中館",
+    "photoUrl": "https://taichung.travel/content/images/attractions/63355/480x360_attractions-image-p6womnbkouunn9nyo89n9g.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/1843",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-1844",
+    "name": "勤美術館",
+    "photoUrl": "https://www.culture.taichung.gov.tw/media/1177001/%E5%8B%A4%E7%BE%8E%E8%A1%93%E9%A4%A8%E5%A4%96%E8%A7%80.jpg",
+    "photoSource": "https://www.culture.taichung.gov.tw/2061063/2098033/2844742",
+    "photoCredit": "臺中市政府文化局 · 勤美術館開幕新聞照片"
+  },
+  {
+    "id": "taichung-1905",
+    "name": "大屯郡役所",
+    "photoUrl": "https://taichung.travel/content/images/attractions/64367/480x360_attractions-image-ltey5svrseu3ibyv2k4qba.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/1905",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-24",
+    "name": "精明一街",
+    "photoUrl": "https://taichung.travel/content/images/attractions/60327/480x360_attractions-image-h3w1b8hkies4anqkxdhbxq.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/24",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-268",
+    "name": "廣三SOGO百貨",
+    "photoUrl": "https://taichung.travel/content/images/attractions/60336/480x360_attractions-image-y8fdq8-buukmdla8eclqoq.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/268",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-333",
+    "name": "臺中市大墩文化中心",
+    "photoUrl": "https://taichung.travel/content/images/attractions/58874/480x360_attractions-image-ugdzhdelte2gqjoaa2ohaq.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/333",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-355",
+    "name": "張廖家廟",
+    "photoUrl": "https://taichung.travel/content/images/attractions/60398/480x360_attractions-image-apejc4xcnkoedo2sx_kr_q.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/355",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-36",
+    "name": "中華路夜市",
+    "photoUrl": "https://taichung.travel/content/images/attractions/50358/480x360_image637711136256663846.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/36",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-380",
+    "name": "南屯老街",
+    "photoUrl": "https://taichung.travel/content/images/attractions/59491/480x360_attractions-image-cdroe2cdtk-th4uw5tv5qa.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/380",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-39",
+    "name": "逢甲觀光夜市",
+    "photoUrl": "https://taichung.travel/content/images/attractions/31585/480x360_image637090754968995177.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/39",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-418",
+    "name": "國立自然科學博物館",
+    "photoUrl": "https://taichung.travel/content/images/attractions/31564/480x360_image637090746716709399.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/418",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-43",
+    "name": "台中文心玉市-天目城",
+    "photoUrl": "https://taichung.travel/content/images/attractions/21391/480x360_Filedata636135297783695257.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/43",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-439",
+    "name": "圓滿戶外劇場",
+    "photoUrl": "https://taichung.travel/content/images/attractions/61383/480x360_attractions-image--87qw1mfq0q611d5gh0s5q.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/439",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-496",
+    "name": "臺中市立圖書館西屯分館",
+    "photoUrl": "https://taichung.travel/content/images/attractions/51861/480x360_image_637806049920604372.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/496",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-497",
+    "name": "南屯麻芛文化館ˍ犁頭店",
+    "photoUrl": "https://taichung.travel/content/images/attractions/61375/480x360_attractions-image-pqmeuizd10ohosmigl28hw.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/497",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-503",
+    "name": "忠信市場",
+    "photoUrl": "https://taichung.travel/content/images/attractions/12470/480x360_Filedata635548365333804704.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/503",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-517",
+    "name": "南屯犂頭店生活館",
+    "photoUrl": "https://taichung.travel/content/images/attractions/61378/480x360_attractions-image-i6rmkykp1u2wx9oklu6s8q.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/517",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-55",
+    "name": "美術園道商圈",
+    "photoUrl": "https://taichung.travel/content/images/attractions/50363/480x360_image637711143858486011.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/55",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-56",
+    "name": "臺中州廳",
+    "photoUrl": "https://taichung.travel/content/images/attractions/78989/480x360_attractions-image-2li2ffcsekymnz7gu_-_yg.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/56",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-574",
+    "name": "彩虹村",
+    "photoUrl": "https://taichung.travel/content/images/attractions/50401/480x360_image637714399161356978.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/574",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-684",
+    "name": "老虎城購物中心",
+    "photoUrl": "https://taichung.travel/content/images/attractions/63247/480x360_attractions-image-jzepjsf2mkgohswf-xry0g.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/684",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-70",
+    "name": "第二市場",
+    "photoUrl": "https://taichung.travel/content/images/attractions/50365/480x360_image637711153628629647.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/70",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-766",
+    "name": "台中市魚市場ˍ哈漁碼頭",
+    "photoUrl": "https://taichung.travel/content/images/attractions/51851/480x360_image637806042667372362.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/766",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-778",
+    "name": "臺中市政府ˍ新市政大樓",
+    "photoUrl": "https://taichung.travel/content/images/attractions/13633/480x360_Filedata635618376397658069.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/778",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-779",
+    "name": "國立公共資訊圖書館",
+    "photoUrl": "https://taichung.travel/content/images/attractions/92/480x360_Filedata635170838512734375.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/779",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-782",
+    "name": "金典綠園道",
+    "photoUrl": "https://taichung.travel/content/images/attractions/27968/480x360_image636783195683676304.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/782",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-786",
+    "name": "草悟道",
+    "photoUrl": "https://taichung.travel/content/images/attractions/3572/480x360_Filedata635185562443454453.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/786",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-79",
+    "name": "鰲峰山運動公園",
+    "photoUrl": "https://taichung.travel/content/images/attractions/63632/480x360_attractions-image-lfgcmy-bt0atfvc3dfq18a.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/79",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-797",
+    "name": "孫立人將軍故居",
+    "photoUrl": "https://taichung.travel/content/images/attractions/3826/480x360_Filedata635186442262731797.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/797",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-818",
+    "name": "秋紅谷景觀生態公園",
+    "photoUrl": "https://taichung.travel/content/images/attractions/24411/480x360_image636449509223159731.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/818",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-83",
+    "name": "勤美誠品綠園道",
+    "photoUrl": "https://taichung.travel/content/images/attractions/59460/480x360_attractions-image-tdnemxiluuwr04i1aq2qkq.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/83",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-942",
+    "name": "臺中國家歌劇院",
+    "photoUrl": "https://taichung.travel/content/images/attractions/24379/480x360_image636446329449094547.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/942",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-952",
+    "name": "公益路美食",
+    "photoUrl": "https://taichung.travel/content/images/attractions/50396/480x360_image637713785930889199.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/952",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-954",
+    "name": "綠光計畫",
+    "photoUrl": "https://taichung.travel/content/images/attractions/24366/480x360_image636446314144830072.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/954",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-956",
+    "name": "PARK2草悟廣場",
+    "photoUrl": "https://taichung.travel/content/images/attractions/51602/480x360_image637781819538214039.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/956",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-971",
+    "name": "臺中文學館",
+    "photoUrl": "https://taichung.travel/content/images/attractions/55574/480x360_attractions-image-etxkftvbcu2sksm-oujscq.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/971",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  },
+  {
+    "id": "taichung-973",
+    "name": "IKEA 宜家家居 台中店",
+    "photoUrl": "https://taichung.travel/content/images/attractions/14389/480x360_Filedata635678014416459001.jpg",
+    "photoSource": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/973",
+    "photoCredit": "臺中市政府觀光旅遊局 · 政府資料開放授權條款第1版"
+  }
+]

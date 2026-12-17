@@ -1,0 +1,11 @@
+* -text
+*.cs diff=csharp
+*.md diff
+*.json diff
+*.unity diff
+*.asset diff
+*.meta diff
+*.png binary
+*.jpg binary
+*.aar binary
+*.ttf binary

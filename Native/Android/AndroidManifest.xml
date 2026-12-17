@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="tw.funcourt.media">
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"/>
+ <application>
+  <activity android:name="tw.funcourt.media.CaptureActivity" android:exported="false" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:configChanges="orientation|screenSize"/>
+  <service android:name="tw.funcourt.media.RecordingService" android:foregroundServiceType="mediaProjection" android:exported="false"/>
+ </application>
+</manifest>

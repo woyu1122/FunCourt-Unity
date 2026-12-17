@@ -1,0 +1,23 @@
+package tw.funcourt.media;
+import android.app.*;import android.os.*;import android.content.*;import android.content.pm.ServiceInfo;import android.media.*;import android.media.projection.*;import android.hardware.display.*;import android.util.DisplayMetrics;import android.graphics.Bitmap;
+import java.io.*;import java.util.UUID;
+public class RecordingService extends Service {
+ private MediaProjection projection;private MediaRecorder recorder;private VirtualDisplay display;private File file;private boolean started,finishing;private long began;
+ public IBinder onBind(Intent i){return null;}
+ public int onStartCommand(Intent i,int flags,int startId){if(i==null){stopSelf();return START_NOT_STICKY;}if("stop".equals(i.getAction())){complete();return START_NOT_STICKY;}
+  if(recorder!=null)return START_NOT_STICKY;
+  if(!MediaBridge.gate.start()){MediaBridge.cancelPending();stopSelf();return START_NOT_STICKY;}
+  try{NotificationManager nm=(NotificationManager)getSystemService(NOTIFICATION_SERVICE);nm.createNotificationChannel(new NotificationChannel("funcourt-recording","樂子裁決所錄影",NotificationManager.IMPORTANCE_LOW));Intent stop=new Intent(this,RecordingService.class).setAction("stop");PendingIntent pi=PendingIntent.getService(this,0,stop,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
+   Notification notification=new Notification.Builder(this,"funcourt-recording").setContentTitle("樂子裁決所正在錄影").setContentText("最長 20 秒・無聲短片").setSmallIcon(android.R.drawable.ic_menu_camera).addAction(new Notification.Action.Builder(null,"停止",pi).build()).setOngoing(true).build();
+   if(Build.VERSION.SDK_INT>=29)startForeground(731,notification,ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION);else startForeground(731,notification);
+   Intent token=i.getParcelableExtra("data");MediaProjectionManager manager=(MediaProjectionManager)getSystemService(MEDIA_PROJECTION_SERVICE);projection=manager.getMediaProjection(i.getIntExtra("code",Activity.RESULT_CANCELED),token);projection.registerCallback(new MediaProjection.Callback(){public void onStop(){complete();}},new Handler(getMainLooper()));
+   File folder=new File(i.getStringExtra("directory"));folder.mkdirs();file=new File(folder,UUID.randomUUID().toString()+".mp4");DisplayMetrics metrics=getResources().getDisplayMetrics();int width=720,height=Math.min(1920,((int)(720.0*metrics.heightPixels/metrics.widthPixels)/2)*2);
+   recorder=new MediaRecorder();recorder.setVideoSource(MediaRecorder.VideoSource.SURFACE);recorder.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4);recorder.setVideoEncoder(MediaRecorder.VideoEncoder.H264);recorder.setVideoSize(width,height);recorder.setVideoFrameRate(30);recorder.setVideoEncodingBitRate(2000000);recorder.setMaxDuration(20000);recorder.setMaxFileSize(10*1024*1024);recorder.setOutputFile(file.getAbsolutePath());recorder.setOnInfoListener((r,what,extra)->{if(what==MediaRecorder.MEDIA_RECORDER_INFO_MAX_DURATION_REACHED||what==MediaRecorder.MEDIA_RECORDER_INFO_MAX_FILESIZE_REACHED)complete();});recorder.prepare();
+   display=projection.createVirtualDisplay("FunCourt AR Recording",width,height,metrics.densityDpi,DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,recorder.getSurface(),null,null);recorder.start();started=true;began=System.currentTimeMillis();MediaBridge.state=2;MediaBridge.event("started","","","",0,"");
+  }catch(Exception e){finishing=true;started=false;cleanup();if(file!=null)file.delete();MediaBridge.error("錄影啟動失敗，請重新授權後再試。");stopSelf();}return START_NOT_STICKY;}
+ private void complete(){if(finishing)return;finishing=true;boolean ok=false;double seconds=(System.currentTimeMillis()-began)/1000.0;try{if(started){recorder.stop();ok=file!=null&&file.length()>1000;}}catch(Exception ignored){}started=false;cleanup();MediaBridge.state=0;
+  if(ok){String thumb=file.getAbsolutePath()+".thumb.jpg";try{MediaMetadataRetriever r=new MediaMetadataRetriever();try{r.setDataSource(file.getAbsolutePath());seconds=Double.parseDouble(r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION))/1000;Bitmap b=r.getFrameAtTime(0);if(b!=null){try(OutputStream out=new FileOutputStream(thumb)){b.compress(Bitmap.CompressFormat.JPEG,78,out);}b.recycle();}}finally{r.release();}}catch(Exception ignored){}MediaBridge.event("ready",file.getAbsolutePath(),"video/mp4",thumb,seconds,"");}
+  else{if(file!=null)file.delete();MediaBridge.error("錄影太短或未完成，請再試一次。");}stopSelf();}
+ private void cleanup(){if(display!=null){display.release();display=null;}if(recorder!=null){recorder.release();recorder=null;}if(projection!=null){MediaProjection p=projection;projection=null;p.stop();}stopForeground(STOP_FOREGROUND_REMOVE);}
+ public void onDestroy(){if(started)complete();else cleanup();super.onDestroy();}
+}
